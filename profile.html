@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <!-- Without this line phones zoom out and the @media rules never apply -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Your Skill Swap Arena player card: level, XP, badges, skills and recent activity.">
+    <title>My Profile | skillswap</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <!-- Stage 2 (CSS): <link rel="stylesheet" type="text/css" href="css/profile.css"> -->
+  </head>
+
+  <body>
+
+    <!-- SHARED HEADER (copied from page-template.html, class="current" on Profile) -->
+    <header id="top">
+      <div class="top-bar">
+        <div class="container top-row">
+          <div class="head-left">
+            <a class="logo" href="index.html"><span class="logo-dots"></span>skillswap</a>
+          </div>
+          <div class="head-center">
+            <ul class="menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="explore.html">Explore</a></li>
+              <li><a href="quiz.html">Quiz</a></li>
+              <li><a href="challenges.html">Challenges</a></li>
+              <li><a class="current" href="profile.html">Profile</a></li>
+              <li><a href="join.html">Join</a></li>
+            </ul>
+          </div>
+          <div class="head-right">
+            <a class="profile-pill" href="profile.html">
+              <span class="avatar"><img src="images/user.svg" alt="Profile" width="22" height="22"></span>
+              <span class="pill-info"><strong id="rank">Rookie</strong><span class="mini-track"><span class="mini-fill" id="xp-bar" style="width:0%"></span></span></span>
+              <span class="pill-stats"><strong><span id="xp-total">0</span> XP</strong><span class="streak-line"><img class="flame" src="images/flame.svg" alt="" width="14" height="14"> <span id="streak-days">0</span> days</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- All numbers below are SAMPLE values for the HTML stage.
+         Stage 3 (profile.js) replaces them with the saved data from game.js. -->
+    <main class="container">
+
+      <section class="section">
+        <p class="eyebrow">Player card</p>
+        <h1>My profile</h1>
+      </section>
+
+      <!-- ===== 1. PLAYER CARD ===== -->
+      <section id="player-card" aria-labelledby="player-name">
+        <p class="player-avatar" id="player-avatar" aria-hidden="true">MS</p>
+        <h2 id="player-name">Mariam Salem</h2>
+        <p id="player-about">Computer Science · Member since November 2026</p>
+
+        <p>
+          <strong>Level <span id="level-number">2</span> · <span id="level-name">Apprentice</span></strong>
+        </p>
+        <p>
+          <label for="level-progress"><span id="xp-now">120</span> / <span id="xp-next">250</span> XP</label><br>
+          <progress id="level-progress" max="250" value="120">120 of 250 XP</progress>
+        </p>
+        <p class="note" id="xp-to-go">130 XP until Mentor</p>
+
+        <!-- ===== 2. QUICK STATS ===== -->
+        <ul class="quick-stats">
+          <li><strong id="stat-requests">3</strong> swaps requested</li>
+          <li><strong id="stat-badges">4</strong> badges earned</li>
+          <li><strong id="stat-streak">5</strong> day streak</li>
+        </ul>
+
+        <!-- Shown only to visitors who have not joined yet (Stage 3 hides it) -->
+        <p id="join-prompt">
+          <a class="btn btn-pop" href="join.html">Create my profile</a>
+        </p>
+      </section>
+
+      <!-- ===== 3. MY SKILLS ===== -->
+      <section id="my-skills" class="section" aria-labelledby="skills-title">
+        <h2 id="skills-title">My skills</h2>
+
+        <div class="skill-box">
+          <h3>I can teach</h3>
+          <ul id="teach-list">
+            <li>Excel for Projects <button type="button" aria-label="Remove Excel for Projects">×</button></li>
+            <li>Public Speaking <button type="button" aria-label="Remove Public Speaking">×</button></li>
+          </ul>
+          <form id="teach-form" action="#" method="get">
+            <label for="teach-input">Add a skill you can teach</label><br>
+            <input type="text" id="teach-input" name="teach" list="skill-names" maxlength="40" required placeholder="e.g. Photoshop Basics">
+            <button type="submit" class="btn">Add</button>
+            <span class="error" id="teach-error" aria-live="polite"></span>
+          </form>
+        </div>
+
+        <div class="skill-box">
+          <h3>I want to learn</h3>
+          <ul id="learn-list">
+            <li>Guitar Chords 101 <button type="button" aria-label="Remove Guitar Chords 101">×</button></li>
+          </ul>
+          <form id="learn-form" action="#" method="get">
+            <label for="learn-input">Add a skill you want to learn</label><br>
+            <input type="text" id="learn-input" name="learn" list="skill-names" maxlength="40" required placeholder="e.g. Conversational French">
+            <button type="submit" class="btn">Add</button>
+            <span class="error" id="learn-error" aria-live="polite"></span>
+          </form>
+        </div>
+
+        <!-- Suggestions for both boxes. Stage 3 fills it from data.js -->
+        <datalist id="skill-names">
+          <option value="Python for Beginners">
+          <option value="Photoshop Basics">
+          <option value="Conversational French">
+        </datalist>
+      </section>
+
+      <!-- ===== 4. BADGES =====
+           Each badge is a <figure>: the picture plus its caption.
+           "earned" and "locked" classes are styled differently in Stage 2. -->
+      <section id="badges" class="section" aria-labelledby="badges-title">
+        <h2 id="badges-title">Badges</h2>
+        <p class="note"><span id="badge-count">4</span> of 8 unlocked</p>
+
+        <div class="badge-grid">
+          <figure class="badge earned">
+            <p class="badge-icon" aria-hidden="true">FS</p>
+            <figcaption><strong>First Steps</strong><br>Create your profile</figcaption>
+          </figure>
+          <figure class="badge earned">
+            <p class="badge-icon" aria-hidden="true">MM</p>
+            <figcaption><strong>Matchmaker</strong><br>Finish the skill quiz</figcaption>
+          </figure>
+          <figure class="badge earned">
+            <p class="badge-icon" aria-hidden="true">SS</p>
+            <figcaption><strong>Swap Starter</strong><br>Send your first swap request</figcaption>
+          </figure>
+          <figure class="badge earned">
+            <p class="badge-icon" aria-hidden="true">DV</p>
+            <figcaption><strong>Daily Visitor</strong><br>Open the daily chest</figcaption>
+          </figure>
+          <figure class="badge locked">
+            <p class="badge-icon" aria-hidden="true">?</p>
+            <figcaption><strong>Explorer</strong><br>Flip 5 skill cards</figcaption>
+          </figure>
+          <figure class="badge locked">
+            <p class="badge-icon" aria-hidden="true">?</p>
+            <figcaption><strong>Challenger</strong><br>Complete a weekly challenge</figcaption>
+          </figure>
+          <figure class="badge locked">
+            <p class="badge-icon" aria-hidden="true">?</p>
+            <figcaption><strong>On Fire</strong><br>Visit 7 days in a row</figcaption>
+          </figure>
+          <figure class="badge locked">
+            <p class="badge-icon" aria-hidden="true">?</p>
+            <figcaption><strong>Mentor Rank</strong><br>Reach 250 XP</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== 5. RECENT ACTIVITY =====
+           A real table: every row has the same three pieces of information. -->
+      <section id="activity" class="section" aria-labelledby="activity-title">
+        <h2 id="activity-title">Recent activity</h2>
+        <table id="activity-table">
+          <caption class="note">The last 10 things that earned you XP</caption>
+          <thead>
+            <tr>
+              <th scope="col">Activity</th>
+              <th scope="col">XP</th>
+              <th scope="col">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Sent a swap request to Layla A.</td><td>+30</td><td><time datetime="2026-11-13">13 Nov 2026</time></td></tr>
+            <tr><td>Finished the skill quiz</td><td>+50</td><td><time datetime="2026-11-12">12 Nov 2026</time></td></tr>
+            <tr><td>Created your profile</td><td>+40</td><td><time datetime="2026-11-12">12 Nov 2026</time></td></tr>
+          </tbody>
+        </table>
+        <!-- Stage 3 shows this instead of the table when there is no activity yet -->
+        <p id="activity-empty" class="note">No activity yet. Try the <a href="quiz.html">quiz</a> to earn your first XP.</p>
+      </section>
+
+      <!-- ===== 6. YOUR DATA =====
+           Progress lives only in this browser (localStorage), so the user
+           can download a copy or start again. -->
+      <section id="your-data" class="section" aria-labelledby="data-title">
+        <h2 id="data-title">Your data</h2>
+        <p>Your progress is saved in this browser only. Nothing is sent to a server.</p>
+        <p>
+          <button type="button" id="btn-export" class="btn btn-outline">Download my progress</button>
+          <button type="button" id="btn-reset" class="btn btn-outline">Reset my progress</button>
+        </p>
+      </section>
+
+    </main>
+
+    <!-- SHARED FOOTER (copied from page-template.html) -->
+    <footer>
+      <div class="container">
+        <div class="footer-column wide">
+          <a class="logo-footer" href="index.html"><span class="logo-dots"></span>skillswap</a>
+          <p>Trade what you know for what you want to learn. No money, no gatekeeping, any skill.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="explore.html">Browse skills</a>
+          <a href="index.html#how">How it works</a>
+          <a href="index.html#shelf">Skills people swap</a>
+        </div>
+        <div class="footer-column">
+          <h4>You</h4>
+          <a href="profile.html">Your profile</a>
+          <a href="quiz.html">Take the quiz</a>
+          <a href="join.html">Start a swap</a>
+        </div>
+        <div class="footer-column wide">
+          <h4>Level up</h4>
+          <a href="challenges.html">Challenges and leaderboard</a>
+          <a href="profile.html">Your XP and badges</a>
+          <p>Keep your streak going.</p>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-left"><span id="year">2026</span> skillswap. Made for people who would rather trade than pay.</span>
+          <a class="footer-right" href="#top">Back to top</a>
+        </div>
+        <div class="big-logo">
+          <div class="big-logo-text">skill<span class="blue">swap</span></div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Stage 3 (JS) will add, in this order:
+         <script src="js/data.js"></script>     (Yara: skills list)
+         <script src="js/game.js"></script>     (Maria: XP, levels, badges, header pill)
+         <script src="js/profile.js"></script>  (Maria: fills this page from the saved data) -->
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+  </body>
+</html>
