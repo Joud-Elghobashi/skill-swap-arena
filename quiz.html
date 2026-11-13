@@ -3,15 +3,13 @@
   <head>
     <meta charset="utf-8">
     <!-- Without this line phones zoom out and the @media rules never apply -->
-    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Answer a few quick questions and Skill Swap Arena finds the three people whose skills fit yours best.">
-    <!-- Tab title for the quiz page -->
     <title>Skill Quiz | skillswap</title>
 
-    <!-- Link to the shared style sheet -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
     <link rel="stylesheet" type="text/css" href="css/style.css">
-    <!-- Stage 2 (CSS): <link rel="stylesheet" type="text/css" href="css/quiz.css"> -->
+    <link rel="stylesheet" type="text/css" href="css/quiz.css">
   </head>
 
   <body>
@@ -70,12 +68,14 @@
              the "cat" codes in Yara's js/data.js -->
         <fieldset class="question" id="q1">
           <legend>1. What do you want to learn?</legend>
-          <p><input type="radio" id="want-code" name="want" value="code" required> <label for="want-code">Coding <small>(Python, web pages)</small></label></p>
-          <p><input type="radio" id="want-design" name="want" value="design"> <label for="want-design">Design <small>(Photoshop, Figma)</small></label></p>
-          <p><input type="radio" id="want-study" name="want" value="study"> <label for="want-study">Study help <small>(Maths, physics, Excel)</small></label></p>
-          <p><input type="radio" id="want-lang" name="want" value="lang"> <label for="want-lang">Languages <small>(Arabic, French)</small></label></p>
-          <p><input type="radio" id="want-music" name="want" value="music"> <label for="want-music">Music <small>(Guitar, oud)</small></label></p>
-          <p><input type="radio" id="want-life" name="want" value="life"> <label for="want-life">Life skills <small>(Cooking, public speaking)</small></label></p>
+          <div class="options">
+            <p><input type="radio" id="want-code" name="want" value="code" required> <label for="want-code">Coding <small>(Python, web pages)</small></label></p>
+            <p><input type="radio" id="want-design" name="want" value="design"> <label for="want-design">Design <small>(Photoshop, Figma)</small></label></p>
+            <p><input type="radio" id="want-study" name="want" value="study"> <label for="want-study">Study help <small>(Maths, physics, Excel)</small></label></p>
+            <p><input type="radio" id="want-lang" name="want" value="lang"> <label for="want-lang">Languages <small>(Arabic, French)</small></label></p>
+            <p><input type="radio" id="want-music" name="want" value="music"> <label for="want-music">Music <small>(Guitar, oud)</small></label></p>
+            <p><input type="radio" id="want-life" name="want" value="life"> <label for="want-life">Life skills <small>(Cooking, public speaking)</small></label></p>
+          </div>
 
           <p>
             <label for="want-text">In your own words, what exactly do you want to learn? <small>(optional)</small></label><br>
@@ -87,12 +87,14 @@
         <!-- Q2: what they can teach -->
         <fieldset class="question" id="q2">
           <legend>2. What could you teach someone?</legend>
-          <p><input type="radio" id="teach-code" name="teach" value="code" required> <label for="teach-code">Coding</label></p>
-          <p><input type="radio" id="teach-design" name="teach" value="design"> <label for="teach-design">Design</label></p>
-          <p><input type="radio" id="teach-study" name="teach" value="study"> <label for="teach-study">Study help</label></p>
-          <p><input type="radio" id="teach-lang" name="teach" value="lang"> <label for="teach-lang">Languages</label></p>
-          <p><input type="radio" id="teach-music" name="teach" value="music"> <label for="teach-music">Music</label></p>
-          <p><input type="radio" id="teach-life" name="teach" value="life"> <label for="teach-life">Life skills</label></p>
+          <div class="options">
+            <p><input type="radio" id="teach-code" name="teach" value="code" required> <label for="teach-code">Coding</label></p>
+            <p><input type="radio" id="teach-design" name="teach" value="design"> <label for="teach-design">Design</label></p>
+            <p><input type="radio" id="teach-study" name="teach" value="study"> <label for="teach-study">Study help</label></p>
+            <p><input type="radio" id="teach-lang" name="teach" value="lang"> <label for="teach-lang">Languages</label></p>
+            <p><input type="radio" id="teach-music" name="teach" value="music"> <label for="teach-music">Music</label></p>
+            <p><input type="radio" id="teach-life" name="teach" value="life"> <label for="teach-life">Life skills</label></p>
+          </div>
 
           <p>
             <label for="teach-text">Which skill exactly? <small>(optional)</small></label><br>
@@ -115,28 +117,34 @@
         <!-- Q4: how they like to meet -->
         <fieldset class="question" id="q4">
           <legend>4. How do you like to swap?</legend>
-          <p><input type="radio" id="mode-person" name="mode" value="person" required> <label for="mode-person">In person</label></p>
-          <p><input type="radio" id="mode-online" name="mode" value="online"> <label for="mode-online">Online call</label></p>
-          <p><input type="radio" id="mode-either" name="mode" value="either"> <label for="mode-either">Either is fine</label></p>
+          <div class="options">
+            <p><input type="radio" id="mode-person" name="mode" value="person" required> <label for="mode-person">In person</label></p>
+            <p><input type="radio" id="mode-online" name="mode" value="online"> <label for="mode-online">Online call</label></p>
+            <p><input type="radio" id="mode-either" name="mode" value="either"> <label for="mode-either">Either is fine</label></p>
+          </div>
           <p class="error" id="q4-error" aria-live="polite"></p>
         </fieldset>
 
         <!-- Q5: when they are free. Checkboxes, because people can pick more than one -->
         <fieldset class="question" id="q5">
           <legend>5. When are you usually free? <small>(pick all that apply)</small></legend>
-          <p><input type="checkbox" id="time-morning" name="time" value="morning"> <label for="time-morning">Mornings <small>(before 12 pm)</small></label></p>
-          <p><input type="checkbox" id="time-afternoon" name="time" value="afternoon"> <label for="time-afternoon">Afternoons <small>(12 to 5 pm)</small></label></p>
-          <p><input type="checkbox" id="time-evening" name="time" value="evening"> <label for="time-evening">Evenings <small>(after 5 pm)</small></label></p>
-          <p><input type="checkbox" id="time-weekend" name="time" value="weekend"> <label for="time-weekend">Weekends</label></p>
+          <div class="options">
+            <p><input type="checkbox" id="time-morning" name="time" value="morning"> <label for="time-morning">Mornings <small>(before 12 pm)</small></label></p>
+            <p><input type="checkbox" id="time-afternoon" name="time" value="afternoon"> <label for="time-afternoon">Afternoons <small>(12 to 5 pm)</small></label></p>
+            <p><input type="checkbox" id="time-evening" name="time" value="evening"> <label for="time-evening">Evenings <small>(after 5 pm)</small></label></p>
+            <p><input type="checkbox" id="time-weekend" name="time" value="weekend"> <label for="time-weekend">Weekends</label></p>
+          </div>
           <p class="error" id="q5-error" aria-live="polite"></p>
         </fieldset>
 
         <!-- Q6: what matters most. Used to weigh the score -->
         <fieldset class="question" id="q6">
           <legend>6. What matters most to you in a swap partner?</legend>
-          <p><input type="radio" id="prio-skill" name="priority" value="skill" required> <label for="prio-skill">They teach exactly what I want</label></p>
-          <p><input type="radio" id="prio-rating" name="priority" value="rating"> <label for="prio-rating">They have great ratings</label></p>
-          <p><input type="radio" id="prio-time" name="priority" value="time"> <label for="prio-time">Our free times line up</label></p>
+          <div class="options">
+            <p><input type="radio" id="prio-skill" name="priority" value="skill" required> <label for="prio-skill">They teach exactly what I want</label></p>
+            <p><input type="radio" id="prio-rating" name="priority" value="rating"> <label for="prio-rating">They have great ratings</label></p>
+            <p><input type="radio" id="prio-time" name="priority" value="time"> <label for="prio-time">Our free times line up</label></p>
+          </div>
           <p class="error" id="q6-error" aria-live="polite"></p>
         </fieldset>
 
@@ -212,9 +220,11 @@
         <form id="feedback-form" action="#" method="get">
           <fieldset>
             <legend>Were these matches useful?</legend>
-            <p><input type="radio" id="fb-yes" name="useful" value="yes"> <label for="fb-yes">Yes, spot on</label></p>
-            <p><input type="radio" id="fb-some" name="useful" value="some"> <label for="fb-some">Some of them</label></p>
-            <p><input type="radio" id="fb-no" name="useful" value="no"> <label for="fb-no">Not really</label></p>
+            <div class="options">
+              <p><input type="radio" id="fb-yes" name="useful" value="yes"> <label for="fb-yes">Yes, spot on</label></p>
+              <p><input type="radio" id="fb-some" name="useful" value="some"> <label for="fb-some">Some of them</label></p>
+              <p><input type="radio" id="fb-no" name="useful" value="no"> <label for="fb-no">Not really</label></p>
+            </div>
           </fieldset>
         </form>
 
