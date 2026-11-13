@@ -404,3 +404,20 @@ button.btn-outline {
     transition: none;
   }
 }
+
+
+/* ---------- 8. ADDED IN THE JS STAGE ---------- */
+
+/* "Nothing added yet." in an empty skill list: plain grey text, not a chip */
+.skill-box li.empty {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  font-weight: 400;
+  color: #59618A;
+}
+
+/* The hidden attribute must win over display rules above */
+[hidden] {
+  display: none !important;
+}
