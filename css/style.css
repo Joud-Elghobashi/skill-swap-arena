@@ -1,0 +1,453 @@
+
+body {
+  margin: 0;
+  background-color: #F4F6FB;
+  color: #141A33;
+  font-family: "Plus Jakarta Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+}
+
+h1, h2, h3, h4, p, ul, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+a {
+  color: #141A33;
+}
+
+::selection {
+  background-color: #2F4BFF;
+  color: #FFFFFF;
+}
+
+
+.container {
+  width: 92%;
+  max-width: 1160px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.section {
+  padding-top: 96px;
+}
+
+
+/* ---------- 3. BUTTONS ----------
+   <a class="btn">                blue (main button)
+   <a class="btn btn-pop">        orange
+   <a class="btn btn-white">      white (for dark or coloured backgrounds)
+   <a class="btn btn-outline">    light button */
+
+.btn {
+  display: inline-block;
+  position: relative;      
+  top: 0px;
+  margin-right: 14px;
+  margin-bottom: 10px;
+  background-color: #2F4BFF;
+  color: #FFFFFF;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0px 4px 0px #1C2D99;    
+}
+
+.btn:hover {
+  top: -2px;
+  box-shadow: 0px 6px 0px #1C2D99;
+}
+
+.btn:active {
+  top: 2px; 
+  box-shadow: 0px 1px 0px #1C2D99;
+}
+
+.btn-pop {
+  background-color: #ec6357;
+  box-shadow: 0px 4px 0px #99400C;
+}
+
+.btn-pop:hover {
+  box-shadow: 0px 6px 0px #99400C;
+}
+
+.btn-pop:active {
+  box-shadow: 0px 1px 0px #99400C;
+}
+
+.btn-white {
+  background-color: #FFFFFF;
+  color: #141A33;
+  box-shadow: 0px 4px 0px #B7C0CE;
+}
+
+.btn-white:hover {
+  box-shadow: 0px 6px 0px #B7C0CE;
+}
+
+.btn-white:active {
+  box-shadow: 0px 1px 0px #B7C0CE;
+}
+
+.btn-outline {
+  background-color: #FFFFFF;
+  color: #141A33;
+  border: 2px solid #DCE0EE;
+  box-shadow: none;
+}
+
+.btn-outline:hover {
+  border-color: #2F4BFF;
+  color: #2F4BFF;
+  box-shadow: none;
+}
+
+.btn-outline:active {
+  box-shadow: none;
+}
+
+/* text button */
+.text-link {
+  display: inline-block;
+  position: relative;
+  padding-bottom: 2px;
+  border-bottom: 3px solid #141A33;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  color: #2F4BFF;
+  border-bottom-color: #2F4BFF;
+}
+
+
+
+.top-bar {
+  background-color: #141A33;
+}
+
+.top-row {
+  padding: 14px 0px;
+}
+
+.head-left {
+  display: inline-block;
+  width: 18%;
+  vertical-align: middle;
+}
+
+.head-center {
+  display: inline-block;
+  width: 54%;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.head-right {
+  display: inline-block;
+  width: 26%;
+  vertical-align: middle;
+}
+
+.logo {
+  display: inline-block;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+  color: #FFFFFF;
+}
+
+/* the logo */
+.logo-dots {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 18px;
+  background-color: #2F4BFF;
+  border-radius: 50%;
+  box-shadow: 6px 0px 0px #ec6357;
+}
+
+.menu {
+  list-style-type: none;
+}
+
+.menu li {
+  display: inline;          
+}
+
+.menu a {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 40px;
+  color: #B7C0CE;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background-color: #232B4F;
+  color: #FFFFFF;
+}
+
+.menu a.current {
+  background-color: #2F4BFF;
+  color: #FFFFFF;
+}
+
+
+.profile-pill {
+  display: block;
+  padding: 6px 12px 6px 6px;
+  background-color: #232B4F;
+  border: 1px solid #3A4470;
+  border-radius: 40px;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.profile-pill:hover {
+  border-color: #2F4BFF;
+}
+
+.avatar {
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
+}
+
+
+.avatar img {
+  display: block;
+  width: 22px;
+  height: 22px;
+  padding: 9px;
+  background-color: #ec6357;
+  border-radius: 50%;
+}
+
+.pill-info {
+  display: inline-block;
+  width: 38%;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.pill-info strong,
+.pill-stats strong {
+  display: block;
+  font-size: 14px;
+}
+
+.pill-stats {
+  display: inline-block;
+  width: 34%;
+  vertical-align: middle;
+}
+
+.mini-track {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  background-color: #3A4470;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mini-fill {
+  display: block;
+  height: 6px;
+  background-color: #E3A008;
+}
+
+.streak-line {
+  display: block;
+  font-size: 12px;
+  color: #B7C0CE;
+}
+
+/* The flame up and down */
+.flame {
+  position: relative;
+  vertical-align: middle;
+  animation-name: flicker;
+  animation-duration: 1.4s;
+  animation-iteration-count: infinite;
+}
+
+@keyframes flicker {
+  0%   { top: 0px; }
+  50%  { top: -3px; }
+  100% { top: 0px; }
+}
+
+
+
+footer {
+  margin-top: 96px;
+  padding: 40px 0px 0px 0px;
+  background-color: #FFFFFF;
+  border-top: 1px solid #DCE0EE;
+  color: #59618A;
+  font-size: 14px;
+}
+
+/* 26 + 18 + 18 + 26 = 88, plus 4 x 2% margin = 96% */
+.footer-column {
+  display: inline-block;
+  width: 18%;
+  margin-right: 2%;
+  vertical-align: top;
+}
+
+.footer-column.wide {
+  width: 26%;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #141A33;
+}
+
+.footer-column a {
+  display: block;
+  margin-bottom: 6px;
+  color: #59618A;
+  text-decoration: none;
+}
+
+.footer-column a:hover {
+  color: #2F4BFF;
+  text-decoration: underline;
+}
+
+
+.logo-footer {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #141A33;
+
+}
+
+.footer-bottom {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #DCE0EE;
+}
+
+.footer-left {
+  display: inline-block;
+  width: 78%;
+}
+
+.footer-right {
+  display: inline-block;
+  width: 21%;
+  text-align: right;
+  color: #59618A;
+}
+
+
+
+.big-logo {
+  height: 230px;
+  margin-top: 24px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.big-logo-text {
+  position: relative;
+  top: -39px;
+  font-size: 260px;
+  font-weight: 800;
+  letter-spacing: -8px;
+  color: #141A33;
+}
+
+
+@media screen and (max-width: 1260px) {
+  .big-logo { height: 170px; }
+  .big-logo-text { top: -30px; font-size: 200px; letter-spacing: -6px; }
+}
+
+@media screen and (max-width: 900px) {
+  .big-logo { height: 119px; }
+  .big-logo-text { top: -21px; font-size: 140px; letter-spacing: -4px; }
+}
+
+@media screen and (max-width: 640px) {
+  .big-logo { height: 77px; }
+  .big-logo-text { top: -14px; font-size: 90px; letter-spacing: -3px; }
+}
+
+@media screen and (max-width: 400px) {
+  .big-logo { height: 56px; }
+  .big-logo-text { top: -10px; font-size: 66px; letter-spacing: -2px; }
+}
+
+
+@media screen and (max-width: 1000px) {
+  .head-left,
+  .head-center,
+  .head-right {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  h1 {
+    font-size: 44px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  .menu a {
+    padding: 6px 10px;
+  }
+
+  .footer-column,
+  .footer-column.wide {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .footer-left,
+  .footer-right {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+}
