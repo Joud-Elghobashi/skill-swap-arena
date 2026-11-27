@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Rename the title for each page, like "Explore | skillswap" -->
+    <title>Page name | skillswap</title>
+
+    <!-- The font (needs internet). Every page includes this line. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+
+    <!-- style.css is shared by every page.
+         Each page also links its OWN css file (uncomment and rename it),
+         but NOT home.css, that one is only for the home page. -->
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <!-- <link rel="stylesheet" type="text/css" href="css/yourpage.css"> -->
+  </head>
+
+  <body>
+
+    <!-- SHARED HEADER: copy this whole block onto every page.
+         On each page, move class="current" to that page's own
+         menu link (it gets the blue pill). -->
+    <header id="top">
+      <div class="top-bar">
+        <div class="container top-row">
+
+          <!-- Left: logo -->
+          <div class="head-left">
+            <a class="logo" href="index.html"><span class="logo-dots"></span>skillswap</a>
+          </div>
+
+          <!-- Middle: menu -->
+          <div class="head-center">
+            <ul class="menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="explore.html">Explore</a></li>
+              <li><a href="quiz.html">Quiz</a></li>
+              <li><a href="challenges.html">Challenges</a></li>
+              <li><a href="profile.html">Profile</a></li>
+              <li><a href="join.html">Join</a></li>
+            </ul>
+          </div>
+
+          <!-- Right: the profile pill. The ids are slots that
+               js/header.js fills in (rank, XP bar, XP, streak). -->
+          <div class="head-right">
+            <a class="profile-pill" href="profile.html">
+              <span class="avatar"><img src="images/user.svg" alt="Profile" width="22" height="22"></span>
+              <span class="pill-info">
+                <strong id="rank">Rookie</strong>
+                <span class="mini-track">
+                  <span class="mini-fill" id="xp-bar" style="width:0%"></span>
+                </span>
+              </span>
+              <span class="pill-stats">
+                <strong><span id="xp-total">0</span> XP</strong>
+                <span class="streak-line"><img class="flame" src="images/flame.svg" alt="" width="14" height="14">
+                  <span id="streak-days">0</span> days
+                </span>
+              </span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- The header's dynamic values: rank, XP bar, XP, streak.
+         Copy this script together with the header. -->
+    <script>
+      // Sample game values. Member 3's points system will give the real ones.
+      var xp = 20;
+      var streak = 0;
+
+      // Every 200 XP is one level.
+      var level = 1;
+      var xpInLevel = xp;
+      while (xpInLevel >= 200) {
+        xpInLevel = xpInLevel - 200;
+        level++;
+      }
+      var barPercent = xpInLevel / 200 * 100;
+
+      var rank = "Rookie";
+      if (level >= 2) { rank = "Explorer"; }
+      if (level >= 4) { rank = "Pro"; }
+      if (level >= 6) { rank = "Master"; }
+
+      document.getElementById("rank").textContent = rank;
+      document.getElementById("xp-bar").style.width = barPercent + "%";
+      document.getElementById("xp-total").textContent = xp;
+      document.getElementById("streak-days").textContent = streak;
+    </script>
+
+
+    <!-- ================= YOUR PAGE STARTS HERE =================
+         Delete this placeholder section and put the page's own
+         sections in its place. Keep everything above (header +
+         script) and below (footer + script) exactly as it is. -->
+    <section class="container">
+      <h1>Your page starts here</h1>
+    </section>
+    <!-- ================= YOUR PAGE ENDS HERE =================== -->
+
+
+    <!-- SHARED FOOTER: copy this whole block onto every page. -->
+    <footer>
+      <div class="container">
+
+        <div class="footer-column wide">
+          <a class="logo-footer" href="index.html"><span class="logo-dots"></span>skillswap</a>
+          <p>Trade what you know for what you want to learn. No money, no gatekeeping, any skill.</p>
+        </div>
+
+        <div class="footer-column">
+          <h4>Explore</h4>
+          <a href="explore.html">Browse skills</a>
+          <a href="index.html#how">How it works</a>
+          <a href="index.html#shelf">Skills people swap</a>
+        </div>
+
+        <div class="footer-column">
+          <h4>You</h4>
+          <a href="profile.html">Your profile</a>
+          <a href="quiz.html">Take the quiz</a>
+          <a href="join.html">Start a swap</a>
+        </div>
+
+        <div class="footer-column wide">
+          <h4>Level up</h4>
+          <a href="challenges.html">Challenges and leaderboard</a>
+          <a href="profile.html">Your XP and badges</a>
+          <p>Keep your streak going.</p>
+        </div>
+
+        <div class="footer-bottom">
+          <span class="footer-left"><span id="year">2026</span> skillswap. Made for people who would rather trade than pay.</span>
+          <a class="footer-right" href="#top">Back to top</a>
+        </div>
+
+        <!-- The big skillswap logo along the bottom of the page -->
+        <div class="big-logo">
+          <div class="big-logo-text">skill<span style="color: #2F4BFF;">swap</span></div>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- JS: only the footer year, taken from the computer's clock -->
+    <script>
+      var today = new Date();
+      document.getElementById("year").textContent = today.getFullYear();
+    </script>
+
+  </body>
+</html>
