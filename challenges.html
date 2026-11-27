@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Challenges | skillswap</title>
+
+  <!-- The font (needs internet). Every page includes this line. -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+
+  <!-- Every page links style.css first, then its own CSS file -->
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <link rel="stylesheet" type="text/css" href="css/challenges.css">
+
+<body>
+
+  <!-- SHARED HEADER: copy this whole block onto every page.
+         On each page, move class="current" to that page's own
+         menu link (it gets the blue pill). -->
+  <header id="top">
+    <div class="top-bar">
+      <div class="container top-row">
+
+        <!-- Left: logo -->
+        <div class="head-left">
+          <a class="logo" href="index.html"><span class="logo-dots"></span>skillswap</a>
+        </div>
+
+        <!-- Middle: menu -->
+        <div class="head-center">
+          <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="explore.html">Explore</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="challenges.html" class="current">Challenges</a></li>
+            <li><a href="profile.html">Profile</a></li>
+            <li><a href="join.html">Join</a></li>
+          </ul>
+        </div>
+
+        <!-- Right: the profile pill. The ids are slots that
+               js/header.js fills in (rank, XP bar, XP, streak). -->
+        <div class="head-right">
+          <a class="profile-pill" href="profile.html">
+            <span class="avatar"><img src="images/user.svg" alt="Profile" width="22" height="22"></span>
+            <span class="pill-info"><strong id="rank">Rookie</strong><span class="mini-track"><span class="mini-fill"
+                  id="xp-bar" style="width:0%"></span></span></span>
+            <span class="pill-stats"><strong><span id="xp-total">0</span> XP</strong><span class="streak-line"><img
+                  class="flame" src="images/flame.svg" alt="" width="14" height="14"> <span id="streak-days">0</span>
+                days</span></span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- The header's dynamic values: rank, XP bar, XP, streak -->
+  <script>
+    // Sample game values. TEMPORARY: Member 3's points system will
+    // give the real ones.
+    var xp = 340;
+    var streak = 3;
+
+    // Work out the level (a while loop). Every 200 XP is one level.
+    var level = 1;
+    var xpInLevel = xp;
+    while (xpInLevel >= 200) {
+      xpInLevel = xpInLevel - 200;
+      level++;
+    }
+    var barPercent = xpInLevel / 200 * 100;   // how full the small XP bar is
+
+    // The level's name
+    var rank = "Rookie";
+    if (level >= 2) {rank = "Explorer";}
+    if (level >= 4) {rank = "Pro";}
+    if (level >= 6) {rank = "Master";}
+
+    // Put the values into the profile pill (the ids are the slots)
+    document.getElementById("rank").textContent = rank;
+    document.getElementById("xp-bar").style.width = barPercent + "%";
+    document.getElementById("xp-total").textContent = xp;
+    document.getElementById("streak-days").textContent = streak;
+  </script>
+
+  <section class="container">
+
+    <!-- ===== 1. PAGE HEADING ===== -->
+    <div class="page-intro">
+      <h1>Challenges and leaderboard</h1>
+      <p>Accept a weekly challenge, complete it for bonus XP and climb the leaderboard.</p>
+    </div>
+
+    <!-- ===== 2. THIS WEEK'S CHALLENGES ===== -->
+    <div class="challenges">
+      <h2>This week's challenges</h2>
+
+      <article class="challenge" id="challenge-1">
+        <p class="xp-reward">+80 XP</p>
+        <h3>Teach something new</h3>
+        <p>Run a swap in a skill you have never taught before.</p>
+        <button type="button" class="btn btn-outline">Accept challenge</button>
+      </article>
+
+      <article class="challenge" id="challenge-2">
+        <p class="xp-reward">+40 XP</p>
+        <h3>Night owl session</h3>
+        <p>Host or join a session that starts after 8 pm.</p>
+        <button type="button" class="btn btn-outline">Accept challenge</button>
+      </article>
+
+      <article class="challenge" id="challenge-3">
+        <p class="xp-reward">+60 XP</p>
+        <h3>Five-star week</h3>
+        <p>Get a 5-star rating on two swaps.</p>
+        <button type="button" class="btn btn-outline">Accept challenge</button>
+      </article>
+
+      <article class="challenge" id="challenge-4">
+        <p class="xp-reward">+50 XP</p>
+        <h3>Bring a friend</h3>
+        <p>Invite a friend who joins skillswap.</p>
+        <button type="button" class="btn btn-outline">Accept challenge</button>
+      </article>
+    </div>
+
+    <div class="arena-bottom">
+
+      <!-- ===== 3. LEADERBOARD ===== -->
+      <div class="leaderboard">
+        <h2>Leaderboard</h2>
+        <!-- TEMPORARY: sample members. Later JavaScript sorts this by XP -->
+        <table id="board">
+          <caption>Top members this season</caption>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Member</th>
+              <th>Level</th>
+              <th>XP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Layla</td>
+              <td>Pro</td>
+              <td>820</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Omar</td>
+              <td>Pro</td>
+              <td>690</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Noor</td>
+              <td>Explorer</td>
+              <td>540</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Khalid</td>
+              <td>Explorer</td>
+              <td>430</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Sara</td>
+              <td>Explorer</td>
+              <td>360</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Yousef</td>
+              <td>Explorer</td>
+              <td>240</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td>Reem</td>
+              <td>Rookie</td>
+              <td>150</td>
+            </tr>
+            <tr class="me">
+              <td>8</td>
+              <td>You</td>
+              <td>Rookie</td>
+              <td>0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== 4. REWARD WHEEL ===== -->
+      <div class="wheel-area">
+        <h2>Reward wheel</h2>
+        <p>One free spin a day. Win between 5 and 100 XP.</p>
+
+        <div class="wheel-box">
+          <div class="pointer"></div>
+          <div class="wheel" id="wheel">
+            <span>10</span>
+            <span>25</span>
+            <span>50</span>
+            <span>15</span>
+            <span>100</span>
+            <span>5</span>
+            <span>30</span>
+            <span>20</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-pop" id="spin-button">Spin the wheel</button>
+        <p id="wheel-result"></p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SHARED FOOTER: copy this whole block onto every page. -->
+  <footer>
+    <div class="container">
+
+      <div class="footer-column wide">
+        <a class="logo-footer" href="index.html"><span class="logo-dots"></span>skillswap</a>
+        <p>Trade what you know for what you want to learn. No money, no gatekeeping, any skill.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="explore.html">Browse skills</a>
+        <a href="index.html#how">How it works</a>
+        <a href="index.html#shelf">Skills people swap</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>You</h4>
+        <a href="profile.html">Your profile</a>
+        <a href="quiz.html">Take the quiz</a>
+        <a href="join.html">Start a swap</a>
+      </div>
+
+      <div class="footer-column wide">
+        <h4>Level up</h4>
+        <a href="challenges.html">Challenges and leaderboard</a>
+        <a href="profile.html">Your XP and badges</a>
+        <p>Keep your streak going.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-left"><span id="year">2026</span> skillswap. Made for people who would rather trade than
+          pay.</span>
+        <a class="footer-right" href="#top">Back to top</a>
+      </div>
+
+      <!-- The big skillswap logo along the bottom of the page -->
+      <div class="big-logo">
+        <div class="big-logo-text">skill<span class="blue">swap</span></div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- JS: only the footer year, taken from the computer's clock -->
+  <script>
+    var today = new Date();
+    document.getElementById("year").textContent = today.getFullYear();
+  </script>
+
+<script src="js/temp-xp.js"></script>
+<script src="js/challenges.js"></script>
+
+
+
+</body>
+
+</html>
