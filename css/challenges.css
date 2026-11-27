@@ -1,0 +1,357 @@
+/* =====================================================
+   challenges.css - Challenges page only 
+   1. Page heading    2. Challenge cards   3. Two columns
+   4. Leaderboard     5. Reward wheel      6. Tablets and phones  7. JavaScript states
+   ===================================================== */
+
+
+/* ---------- 1. PAGE HEADING ---------- */
+.page-intro {
+    max-width: 700px;
+    padding-top: 64px;
+    padding-bottom: 40px;
+}
+
+.page-intro p {
+    font-size: 20px;
+    color: #59618A;
+}
+
+
+/* ---------- 2. CHALLENGE CARDS: 4 side by side ----------
+   4 cards x 23% + 3 gaps x 2% = 98% */
+.challenges {
+    margin-bottom: 56px;
+}
+
+.challenges h2 {
+    margin-bottom: 20px;
+}
+
+.challenge {
+    display: inline-block;
+    box-sizing: border-box;
+    position: relative;
+    /* lets us lift it with top */
+    top: 0px;
+    width: 23%;
+    margin-right: 2%;
+    vertical-align: top;
+    padding: 22px;
+    background-color: #FFFFFF;
+    border: 2px solid #DCE0EE;
+    border-radius: 16px;
+    transition: top 0.2s, border-color 0.2s;
+}
+
+.challenge:last-child {
+    margin-right: 0px;
+}
+
+.challenge:hover {
+    top: -4px;
+    /* lifts up a little */
+    border-color: #2F4BFF;
+}
+
+.challenge h3 {
+    margin-bottom: 8px;
+}
+
+.challenge p {
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: #59618A;
+}
+
+/* The orange "+80 XP" label */
+.challenge .xp-reward {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    background-color: #FFE9DA;
+    color: #FF6B14;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.challenge .btn {
+    margin: 0px;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Ready for JavaScript later: a card that is in progress or done */
+.challenge.active {
+    border-color: #2F4BFF;
+}
+
+.challenge.done {
+    border-color: #0F9D74;
+    background-color: #DDF5EC;
+}
+
+
+/* ---------- 3. TWO COLUMNS: leaderboard left, wheel right ----------
+    60% + 3.5% gap + 36% = 99.5% */
+.leaderboard {
+    display: inline-block;
+    width: 60%;
+    margin-right: 3.5%;
+    vertical-align: top;
+}
+
+.wheel-area {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 36%;
+    vertical-align: top;
+    padding: 28px;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE0EE;
+    border-radius: 16px;
+    text-align: center;
+}
+
+
+/* ---------- 4. LEADERBOARD TABLE ---------- */
+.leaderboard h2 {
+    margin-bottom: 20px;
+}
+
+#board {
+    width: 100%;
+    border-collapse: collapse;
+    /* no double lines between cells */
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+#board caption {
+    padding-bottom: 10px;
+    padding-left: 4px;
+    text-align: left;
+    color: #59618A;
+}
+
+#board th {
+    padding: 14px 16px;
+    background-color: #141A33;
+    color: #FFFFFF;
+    text-align: left;
+    font-size: 14px;
+}
+
+#board td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #DCE0EE;
+}
+
+/* Gold, silver and bronze for the top 3 */
+#board tbody tr:nth-child(1) td:first-child {
+    color: #E3A008;
+    font-weight: 800;
+}
+
+#board tbody tr:nth-child(2) td:first-child {
+    color: #8A93A8;
+    font-weight: 800;
+}
+
+#board tbody tr:nth-child(3) td:first-child {
+    color: #C0703A;
+    font-weight: 800;
+}
+
+/* Your own row */
+#board tr.me td {
+    background-color: #E6EAFF;
+    font-weight: bold;
+}
+
+
+/* ---------- 5. REWARD WHEEL ---------- */
+.wheel-area h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.wheel-area p {
+    color: #59618A;
+}
+
+.wheel-box {
+    position: relative;
+    /* the pointer is placed inside this box */
+    width: 280px;
+    height: 280px;
+    margin: 28px auto;
+}
+
+/* The circle with 8 coloured slices (each slice is 45 degrees) */
+.wheel {
+    width: 280px;
+    height: 280px;
+    box-sizing: border-box;
+    border: 6px solid #141A33;
+    border-radius: 50%;
+    position: relative;
+    background: conic-gradient(#2F4BFF 0deg 45deg,
+            #FF6B14 45deg 90deg,
+            #0F9D74 90deg 135deg,
+            #E3A008 135deg 180deg,
+            #2F4BFF 180deg 225deg,
+            #FF6B14 225deg 270deg,
+            #0F9D74 270deg 315deg,
+            #E3A008 315deg 360deg);
+    transition: transform 4s ease-out;
+    /* used by JavaScript to spin smoothly */
+}
+
+/* The white circle in the middle */
+.wheel::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    margin-top: -22px;
+    background-color: #FFFFFF;
+    border: 5px solid #141A33;
+    border-radius: 50%;
+}
+
+/* The numbers: each starts in the middle, then turns and moves out to its slice */
+.wheel span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 40px;
+    margin-left: -20px;
+    margin-top: -12px;
+    line-height: 24px;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.wheel span:nth-child(1) {
+    transform: rotate(22.5deg) translateY(-100px);
+}
+
+.wheel span:nth-child(2) {
+    transform: rotate(67.5deg) translateY(-100px);
+}
+
+.wheel span:nth-child(3) {
+    transform: rotate(112.5deg) translateY(-100px);
+}
+
+.wheel span:nth-child(4) {
+    transform: rotate(157.5deg) translateY(-100px);
+}
+
+.wheel span:nth-child(5) {
+    transform: rotate(202.5deg) translateY(-100px);
+}
+
+.wheel span:nth-child(6) {
+    transform: rotate(247.5deg) translateY(-100px);
+}
+
+.wheel span:nth-child(7) {
+    transform: rotate(292.5deg) translateY(-100px);
+}
+
+.wheel span:nth-child(8) {
+    transform: rotate(337.5deg) translateY(-100px);
+}
+
+/* The triangle pointer at the top, made with borders */
+.pointer {
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    margin-left: -14px;
+    width: 0px;
+    height: 0px;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 28px solid #141A33;
+    z-index: 2;
+    /* sits on top of the wheel (Chapter 4) */
+}
+
+#spin-button {
+    margin: 0px;
+    border: none;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#wheel-result {
+    margin-top: 14px;
+    font-weight: bold;
+    color: #FF6B14;
+}
+
+
+/* ---------- 6. TABLETS AND PHONES ---------- */
+@media screen and (max-width: 1000px) {
+
+    /* Challenges: 2 per row */
+    .challenge {
+        width: 48%;
+        margin-right: 4%;
+        margin-bottom: 16px;
+    }
+
+    .challenge:nth-child(odd) {
+        margin-right: 0px;
+        /* 2nd and 4th card end the row */
+    }
+
+    /* Leaderboard and wheel stack */
+    .leaderboard,
+    .wheel-area {
+        display: block;
+        width: 100%;
+        margin-right: 0px;
+    }
+
+    .wheel-area {
+        margin-top: 32px;
+    }
+}
+
+@media screen and (max-width: 560px) {
+
+    /* Challenges: 1 per row */
+    .challenge {
+        width: 100%;
+        margin-right: 0px;
+    }
+}
+
+/* ---------- 7. STATES USED BY challenges.js ---------- */
+
+/* A finished challenge's button turns green and can't be clicked */
+.challenge.done .btn {
+    background-color: #0F9D74;
+    color: #FFFFFF;
+    box-shadow: none;
+    cursor: default;
+}
+
+/* The spin button while it can't be used */
+#spin-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
