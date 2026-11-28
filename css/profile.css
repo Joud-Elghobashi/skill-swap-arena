@@ -429,3 +429,65 @@ button.btn-outline {
 [hidden] {
   display: none !important;
 }
+
+
+/* ---------- 9. SKILL PASSPORT ----------
+   Each skill is one row: name, status, button (Grid lines them up). */
+.passport-list {
+  margin-top: 18px;
+  padding: 0;
+  list-style-type: none;
+  background-color: #FFFFFF;
+  border: 1px solid #DCE0EE;
+  border-radius: 16px;
+}
+
+.passport-item {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 130px;   /* fixed last column, so every row lines up */
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #DCE0EE;
+}
+
+.passport-item:last-child {
+  border-bottom: none;
+}
+
+.passport-name {
+  font-weight: 800;
+}
+
+.passport-status {
+  font-size: 14px;
+  color: #59618A;
+}
+
+.passport-item.verified .passport-status {
+  font-weight: 700;
+  color: #0F9D74;
+}
+
+.passport-item .btn,
+.passport-item .text-link {
+  justify-self: end;
+}
+
+.passport-item .btn {
+  margin: 0;
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 760px) {
+  .passport-item {
+    grid-template-columns: 1fr;   /* name, status and button stack */
+    gap: 6px;
+  }
+
+  .passport-item .btn,
+  .passport-item .text-link {
+    justify-self: start;
+  }
+}

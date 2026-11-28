@@ -158,6 +158,48 @@
   }
 
 
+  /* ---------- SKILL PASSPORT ----------
+     One row per skill that has a verification test. */
+  function renderPassport() {
+    var list = $("passport-list");
+    list.innerHTML = "";
+
+    Game.VERIFY_SKILLS.forEach(function (skill) {
+      var r = Game.getVerification(skill);
+      var li = document.createElement("li");
+      li.className = "passport-item" + (r && r.passed ? " verified" : "");
+
+      var name = document.createElement("span");
+      name.className = "passport-name";
+      name.textContent = Game.VERIFY_NAMES[skill];
+
+      var status = document.createElement("span");
+      status.className = "passport-status";
+      var link = document.createElement("a");
+      link.href = "verify.html?skill=" + skill;
+
+      if (!r) {
+        status.textContent = "Not taken yet";
+        link.className = "btn btn-outline";
+        link.textContent = "Take the test";
+      } else if (r.passed) {
+        status.textContent = "✓ Verified on " + niceDate(r.passedDate) + " · best " + r.best.overall + "%";
+        link.className = "text-link";
+        link.textContent = "Retake";
+      } else {
+        status.textContent = "Best " + r.best.overall + "% · " + r.attempts + " attempt" + (r.attempts === 1 ? "" : "s");
+        link.className = "btn";
+        link.textContent = "Try again";
+      }
+
+      li.appendChild(name);
+      li.appendChild(status);
+      li.appendChild(link);
+      list.appendChild(li);
+    });
+  }
+
+
   /* ---------- 4. BADGES ---------- */
   function renderBadges() {
     var grid = document.querySelector(".badge-grid");
@@ -251,6 +293,7 @@
   /* ---------- 7. START ---------- */
   function renderAll() {
     renderCard();
+    renderPassport();
     renderSkillList("teach", "teach-list");
     renderSkillList("learn", "learn-list");
     renderBadges();

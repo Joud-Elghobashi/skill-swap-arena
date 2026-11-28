@@ -737,6 +737,7 @@ var Game = (function () {
   return {
     RANKS: RANKS,
     VERIFY_SKILLS: VERIFY_SKILLS,
+    VERIFY_NAMES: VERIFY_NAMES,
     addXP: addXP,
     addXPOnce: addXPOnce,
     hasDone: hasDone,
