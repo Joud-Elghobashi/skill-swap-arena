@@ -1,0 +1,273 @@
+/* =====================================================
+   join.css - Join page only 
+   1. Page heading   2. Two columns   3. Form cards
+   4. Fields         5. Side box      6. Phones   7. Error states   8. Tabs
+   ===================================================== */
+
+
+/* ---------- 1. PAGE HEADING ---------- */
+.page-intro {
+  max-width: 700px;
+  padding-top: 64px;
+  padding-bottom: 40px;
+}
+
+.page-intro p {
+  font-size: 20px;
+  color: #59618A;
+}
+
+
+/* ---------- 2. TWO COLUMNS: form on the left, side box on the right ----------
+   62% + 4% gap + 32% = 98% (same idea as her header) */
+.join-area {
+  margin-bottom: 48px;
+}
+
+#join-form {
+  display: inline-block;
+  width: 62%;
+  margin-right: 4%;
+  vertical-align: top;
+}
+
+.xp-box {
+  display: inline-block;
+  width: 32%;
+  vertical-align: top;
+}
+
+
+/* ---------- 3. FORM CARDS (both forms) ---------- */
+#join-form,
+#request-form {
+  box-sizing: border-box;   /* padding stays inside the width */
+  padding: 32px;
+  background-color: #FFFFFF;
+  border: 1px solid #DCE0EE;
+  border-radius: 16px;
+}
+
+#request-form {
+  width: 62%;
+}
+
+#join-form h2,
+#request-form h2 {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+#request-form > p {
+  margin-top: -12px;
+  margin-bottom: 24px;
+  color: #59618A;
+}
+
+
+/* ---------- 4. FIELDS ---------- */
+.field {
+  margin-bottom: 20px;
+}
+
+fieldset.field {
+  border: none;
+  padding: 0;
+  margin: 0px 0px 20px 0px;
+}
+
+.field label,
+.field legend {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+/* The typing boxes */
+.field input,
+.field select,
+.field textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #DCE0EE;
+  border-radius: 12px;
+  background-color: #FFFFFF;
+  color: #141A33;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+/* Blue border when you click inside a box */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #2F4BFF;
+  box-shadow: 0px 0px 0px 4px #E6EAFF;
+}
+
+/* Checkbox and radio buttons stay small, with their label beside them */
+.field input[type="checkbox"],
+.field input[type="radio"] {
+  display: inline-block;
+  width: auto;
+  margin-right: 8px;
+}
+
+.field input[type="checkbox"] + label,
+.field input[type="radio"] + label {
+  display: inline;
+  margin-right: 24px;
+  font-weight: normal;
+}
+
+/* The slider */
+.field input[type="range"] {
+  padding: 0px;
+  border: none;
+  accent-color: #FF6B14;
+}
+
+#length-value {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: bold;
+  color: #FF6B14;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+/* Small grey help text under a box */
+.hint {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #59618A;
+}
+
+/* Her .btn class, but the submit button also needs this */
+input.btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+
+/* ---------- 5. SIDE BOX: Ways to earn XP ---------- */
+.xp-box {
+  box-sizing: border-box;
+  padding: 28px;
+  background-color: #141A33;
+  color: #FFFFFF;
+  border-radius: 16px;
+}
+
+.xp-box h3 {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.xp-box ul {
+  list-style-type: none;
+}
+
+.xp-box li {
+  padding: 12px 0px;
+  border-bottom: 1px solid #2A3154;
+}
+
+.xp-box li:last-child {
+  border-bottom: none;
+}
+
+.xp-box strong {
+  display: block;
+  margin-top: 2px;
+  color: #E3A008;
+}
+
+
+/* ---------- 6. PHONES: everything stacks in one column ---------- */
+@media screen and (max-width: 760px) {
+  #join-form,
+  #request-form,
+  .xp-box {
+    display: block;
+    width: 100%;
+    margin-right: 0px;
+  }
+
+  .xp-box {
+    margin-top: 24px;
+  }
+
+  #join-form,
+  #request-form {
+    padding: 22px;
+  }
+}
+
+/* ---------- 7. ERROR AND SUCCESS STATES (used by join.js) ---------- */
+.error {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #D3303F;
+}
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+  border-color: #D3303F;
+  background-color: #FCE3E5;
+}
+
+.field.valid input,
+.field.valid select,
+.field.valid textarea {
+  border-color: #0F9D74;
+}
+
+/* ---------- 8. TABS ---------- */
+
+/* Make sure anything marked hidden really stays hidden
+   (our phone rules set display: block, which would show it again) */
+[hidden] {
+  display: none;
+}
+
+.tabs {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 5px;
+  background-color: #E6EAFF;
+  border-radius: 14px;
+}
+
+.tab {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: transparent;
+  color: #59618A;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: #141A33;
+}
+
+/* The selected tab looks like a white raised button */
+.tab.active {
+  background-color: #FFFFFF;
+  color: #141A33;
+  box-shadow: 0px 2px 6px rgba(20, 26, 51, 0.15);
+}
