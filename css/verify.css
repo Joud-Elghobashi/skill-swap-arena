@@ -70,8 +70,8 @@ button.btn:disabled {
 }
 
 .part-knowledge { background-color: #E6EAFF; color: #2F4BFF; }
-.part-practice  { background-color: #FFE9DC; color: #C24E0B; }
-.part-teaching  { background-color: #DDF5EC; color: #0F9D74; }
+.part-practice  { background-color: #FFE9DC; color: #A8430A; }
+.part-teaching  { background-color: #DDF5EC; color: #0B7A5A; }
 
 [hidden] {
   display: none !important;
@@ -124,7 +124,7 @@ button.btn:disabled {
 
 .skill-status.passed {
   background-color: #DDF5EC;
-  color: #0F9D74;
+  color: #0B7A5A;
 }
 
 .skill-status.tried {
@@ -155,7 +155,7 @@ button.btn:disabled {
 
 .wait {
   font-weight: 700;
-  color: #C24E0B;
+  color: #A8430A;
 }
 
 
@@ -367,7 +367,7 @@ button.btn:disabled {
 }
 
 .word-count.enough {
-  color: #0F9D74;
+  color: #0B7A5A;
   font-weight: 700;
 }
 
@@ -396,7 +396,7 @@ button.btn:disabled {
   line-height: 1.45;
 }
 
-.verdict.pass { background-color: #0F9D74; }
+.verdict.pass { background-color: #0B7A5A; }
 .verdict.keep { background-color: #2F4BFF; }
 .verdict.fail { background-color: #3A4470; }
 
@@ -461,7 +461,7 @@ button.btn:disabled {
   align-items: center;
 }
 
-.review-item.right .review-mark { color: #0F9D74; }
+.review-item.right .review-mark { color: #0B7A5A; }
 .review-item.wrong .review-mark { color: #D3303F; }
 
 .review-prompt {
@@ -470,7 +470,7 @@ button.btn:disabled {
 
 .review-item .correct {
   font-weight: 700;
-  color: #0F9D74;
+  color: #0B7A5A;
 }
 
 .review-item .explain {
@@ -508,4 +508,14 @@ button.btn:disabled {
   .options label {
     transition: none;
   }
+}
+
+
+/* Footer headings are <h3> (the validator flags <h4> after <h2>).
+   Same look as Shaima's footer rule, so the footer is styled whether
+   style.css uses .footer-column h3 or still .footer-column h4. */
+.footer-column h3 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #141A33;
 }

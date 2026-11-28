@@ -267,7 +267,7 @@ progress::-moz-progress-bar {
   border-radius: 8px;
   font-size: 13px;
   font-weight: 700;
-  color: #0F9D74;
+  color: #0B7A5A;
 }
 
 /* "Why this match?" */
@@ -377,7 +377,7 @@ progress::-moz-progress-bar {
 
 .match-card .match-strength.strong {
   background-color: #FFE9DC;
-  color: #C24E0B;
+  color: #A8430A;
 }
 
 .match-card .match-desc {
@@ -398,4 +398,14 @@ progress::-moz-progress-bar {
 
 .results-message .text-link {
   margin-left: 4px;
+}
+
+
+/* Footer headings are <h3> (the validator flags <h4> after <h2>).
+   Same look as Shaima's footer rule, so the footer is styled whether
+   style.css uses .footer-column h3 or still .footer-column h4. */
+.footer-column h3 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #141A33;
 }
