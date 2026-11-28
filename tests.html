@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Game system tests | skillswap</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/tests.css">
+  </head>
+
+  <body>
+    <!-- A page for the team, not for visitors: it runs automatic checks
+         on js/game.js and shows which ones pass. Open it after any change
+         to game.js. Your real progress is backed up before the tests and
+         put back afterwards. -->
+    <main class="container">
+      <section class="section">
+        <p class="eyebrow">For the team</p>
+        <h1>Game system tests</h1>
+        <p class="lead">Automatic checks on <code>js/game.js</code>: levels, ranks, XP rules, dates, the pass rule for skill verification and the saved-data checks. Each row compares what the code returned with what it should return.</p>
+
+        <p id="summary" class="summary" aria-live="polite">Running...</p>
+        <p>
+          <button type="button" id="run-again" class="btn">Run the tests again</button>
+          <a class="text-link" href="profile.html">Back to the site</a>
+        </p>
+
+        <table id="results">
+          <caption class="note">Your saved progress is backed up before the tests and restored after them.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Group</th>
+              <th scope="col">Check</th>
+              <th scope="col">Expected</th>
+              <th scope="col">Got</th>
+              <th scope="col">Result</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="js/game.js"></script>
+    <script src="js/tests.js"></script>
+  </body>
+</html>

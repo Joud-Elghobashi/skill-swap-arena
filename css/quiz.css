@@ -334,3 +334,23 @@ progress::-moz-progress-bar {
     transition: none;
   }
 }
+
+
+/* ---------- 7. ADDED IN THE JS STAGE ---------- */
+
+/* The hidden attribute must win over display rules above */
+[hidden] {
+  display: none !important;
+}
+
+/* Shown instead of the cards until the skills list is connected */
+.results-message {
+  max-width: 820px;
+  margin: 20px 0;
+  padding: 18px 20px;
+  background-color: #FFFFFF;
+  border: 1px solid #DCE0EE;
+  border-left: 5px solid #2F4BFF;
+  border-radius: 14px;
+  line-height: 1.55;
+}

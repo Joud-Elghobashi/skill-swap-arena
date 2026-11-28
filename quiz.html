@@ -170,6 +170,8 @@
         <h2>Your top 3 matches</h2>
         <p class="note">Scores come from your answers. Open "Why this match?" to see exactly how each score was worked out.</p>
 
+        <p id="results-message" class="results-message" hidden></p>
+
         <ol class="matches">
           <li class="match-card">
             <p class="match-score"><strong>92%</strong> match</p>
@@ -218,7 +220,7 @@
         </ol>
 
         <!-- Validation by the user: was the match any good? Stage 3 saves the answer -->
-        <form id="feedback-form" action="#" method="get">
+        <form id="feedback-form" action="#" method="get" hidden>
           <fieldset>
             <legend>Were these matches useful?</legend>
             <div class="options">
@@ -227,6 +229,7 @@
               <p><input type="radio" id="fb-no" name="useful" value="no"> <label for="fb-no">Not really</label></p>
             </div>
           </fieldset>
+          <p class="note" id="feedback-thanks" aria-live="polite"></p>
         </form>
 
         <p>
@@ -277,6 +280,7 @@
          <script src="js/game.js"></script>   (Maria: XP, levels, badges, header pill)
          <script src="js/quiz.js"></script>   (Maria: steps, checking, scoring) -->
     <script src="js/game.js"></script>
+    <script src="js/quiz.js"></script>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>

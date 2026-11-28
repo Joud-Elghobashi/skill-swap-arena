@@ -767,6 +767,7 @@ var Game = (function () {
     // for tests.html only
     _daysBetween: daysBetween,
     _cleanState: cleanState,
+    _load: load,
     _scoreFrom: scoreFrom
   };
 
