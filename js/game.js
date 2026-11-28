@@ -51,6 +51,8 @@ var Game = (function () {
 
   // The five skills that have a verification test (verify.html)
   var VERIFY_SKILLS = ["python", "design", "english", "math", "music"];
+  var VERIFY_NAMES = { python: "Python Programming", design: "Graphic Design",
+                       english: "English Language", math: "Mathematics", music: "Music" };
 
   // Pass rule for a verification: 80% overall AND at least 50% in each part.
   // Overall = knowledge 40% + practice 40% + teaching 20%.
@@ -529,7 +531,7 @@ var Game = (function () {
     save();
 
     if (firstPass) {
-      addXPOnce("verify-" + skill, VERIFY_XP, "Passed the " + skill + " verification");
+      addXPOnce("verify-" + skill, VERIFY_XP, "Verified in " + VERIFY_NAMES[skill]);
       awardBadge("verified");
     }
     changed();
