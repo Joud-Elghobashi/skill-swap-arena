@@ -354,3 +354,48 @@ progress::-moz-progress-bar {
   border-radius: 14px;
   line-height: 1.55;
 }
+
+
+/* ---------- 8. MATCH CARDS (filled by quiz.js) ---------- */
+
+/* "Strong / Good / Possible match" label */
+.match-strength {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 4px 10px;
+  background-color: #F4F6FB;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #59618A;
+}
+
+.match-card .match-strength.good {
+  background-color: #E6EAFF;
+  color: #2F4BFF;
+}
+
+.match-card .match-strength.strong {
+  background-color: #FFE9DC;
+  color: #C24E0B;
+}
+
+.match-card .match-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.match-card details li.total {
+  margin-top: 4px;
+  font-weight: 700;
+  color: #141A33;
+}
+
+.match-card .btn {
+  margin-top: 4px;
+}
+
+.results-message .text-link {
+  margin-left: 4px;
+}

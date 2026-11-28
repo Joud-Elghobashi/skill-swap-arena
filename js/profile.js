@@ -142,15 +142,15 @@
     });
   }
 
-  // Suggestions from Yara's data.js, if it is loaded on this page.
-  // Until then the three sample options in profile.html stay.
+  // Suggestions from Yara's data.js (the "skills" list).
+  // If it is missing, the three sample options in profile.html stay.
   function fillSuggestions() {
-    if (typeof SKILLS === "undefined" || !Array.isArray(SKILLS)) {
+    if (typeof skills === "undefined" || !Array.isArray(skills)) {
       return;
     }
     var list = $("skill-names");
     list.innerHTML = "";
-    SKILLS.forEach(function (s) {
+    skills.forEach(function (s) {
       var option = document.createElement("option");
       option.value = s.skill;
       list.appendChild(option);

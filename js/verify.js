@@ -21,9 +21,7 @@
   var WAIT_MINUTES = 10;
   var WAIT_KEY = "skillswap-verify-last";   // when each skill was last attempted
 
-  // The AI model: a small sentence model that runs in the browser
-  var AI_LIBRARY = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
-  var AI_MODEL = "onnx-community/all-MiniLM-L6-v2-ONNX";
+  // The AI model lives in js/ai.js (shared with the quiz)
   var AI_WAIT_SECONDS = 25;                 // how long we wait for it when marking
 
   var PART_NAMES = { knowledge: "Knowledge", practice: "Practice", teaching: "Teaching" };
@@ -433,7 +431,7 @@
     }, 1000);
 
     // Start downloading the AI model now, so it is ready by the written question
-    loadAI();
+    SkillAI.load();
 
     show(area);
     renderQuestion();
@@ -518,47 +516,8 @@
             model answer into lists of numbers (embeddings) that capture
             their MEANING, and measures how close they are.
      If the model cannot load (offline, old device), only the key ideas
-     are used, and the results page says so. The model runs inside the
-     browser: the answer is never sent anywhere. */
-  var ai = { promise: null, extractor: null, failed: false };
-
-  function loadAI() {
-    if (ai.promise) { return ai.promise; }
-    // import() loads the library only when it is needed
-    ai.promise = import(AI_LIBRARY)
-      .then(function (lib) {
-        return lib.pipeline("feature-extraction", AI_MODEL);
-      })
-      .then(function (extractor) {
-        ai.extractor = extractor;
-        return extractor;
-      })
-      .catch(function (err) {
-        console.warn("AI model could not load, using key ideas only:", err);
-        ai.failed = true;
-        return null;
-      });
-    return ai.promise;
-  }
-
-  // Waits for the model, but never longer than AI_WAIT_SECONDS
-  function aiReady() {
-    var timeout = new Promise(function (resolve) {
-      setTimeout(function () { resolve(null); }, AI_WAIT_SECONDS * 1000);
-    });
-    return Promise.race([loadAI(), timeout]);
-  }
-
-  // Cosine similarity between two texts (from -1 to 1; higher = closer meaning)
-  function similarity(extractor, a, b) {
-    return extractor([a, b], { pooling: "mean", normalize: true }).then(function (out) {
-      var v = out.tolist();
-      var dot = 0;
-      for (var i = 0; i < v[0].length; i++) { dot += v[0][i] * v[1][i]; }
-      return dot;   // the vectors are normalised, so the dot product IS the cosine
-    });
-  }
-
+     are used, and the results page says so. The model itself is in
+     js/ai.js; it runs inside the browser, so the answer is never sent anywhere. */
   function markWritten(q, text) {
     var lower = " " + text.toLowerCase() + " ";
     var found = q.keyIdeas.filter(function (idea) {
@@ -568,20 +527,17 @@
 
     var result = { score: keyScore, found: found, total: q.keyIdeas.length, ai: null };
 
-    return aiReady().then(function (extractor) {
-      if (!extractor) {
-        return result;                       // key ideas only
+    // SkillAI (js/ai.js) compares the answer with our model answer
+    return SkillAI.similarities(text, [q.modelAnswer], AI_WAIT_SECONDS).then(function (sims) {
+      if (!sims) {
+        return result;                       // AI not available: key ideas only
       }
-      return similarity(extractor, text, q.modelAnswer).then(function (sim) {
-        // Map similarity to 0-100: 0.35 or less = 0, 0.80 or more = 100
-        var aiScore = Math.round(Math.min(1, Math.max(0, (sim - 0.35) / 0.45)) * 100);
-        result.ai = aiScore;
-        result.similarity = sim;
-        result.score = Math.round(keyScore * 0.5 + aiScore * 0.5);
-        return result;
-      });
-    }).catch(function (err) {
-      console.warn("AI check failed, using key ideas only:", err);
+      var sim = sims[0];
+      // Map similarity to 0-100: 0.35 or less = 0, 0.80 or more = 100
+      var aiScore = Math.round(Math.min(1, Math.max(0, (sim - 0.35) / 0.45)) * 100);
+      result.ai = aiScore;
+      result.similarity = sim;
+      result.score = Math.round(keyScore * 0.5 + aiScore * 0.5);
       return result;
     });
   }

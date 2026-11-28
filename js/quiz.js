@@ -1,11 +1,11 @@
 /* =====================================================
    quiz.js - the Skill Matching Quiz (Member 3: Maria)
-   Needs game.js loaded first. Will also use Yara's data.js
-   (the "skills" list) for the matches, once it exists.
+   Needs, in this order: data.js (Yara's "skills" list), game.js,
+   ai.js, then this file.
 
    1. Page parts and settings     2. Saving the answers
    3. Showing one question        4. Checking each question
-   5. Next, Back and finishing    6. Results
+   5. Next, Back and finishing    6. Results: finding the top 3
    7. Feedback ("were these useful?")
    8. Start
    ===================================================== */
@@ -27,12 +27,6 @@
   var DRAFT_KEY = "skillswap-quiz-draft";       // unfinished answers (this tab only)
   var ANSWERS_KEY = "skillswap-quiz-answers";   // the last finished quiz
   var FEEDBACK_KEY = "skillswap-quiz-feedback";
-
-  // The category codes match the "value" of the radio buttons in quiz.html
-  var CATEGORY_NAMES = {
-    code: "Coding", design: "Design", study: "Study help",
-    lang: "Languages", music: "Music", life: "Life skills"
-  };
 
   var current = 0;   // which question is on screen (0 = first)
 
@@ -243,40 +237,270 @@
   }
 
 
-  /* ---------- 6. RESULTS ---------- */
+  /* ---------- 6. RESULTS: FINDING THE TOP 3 ----------
+     Each member in Yara's "skills" list gets points for how well they
+     fit the answers. Every point comes with a reason the user can see
+     under "Why this match?", so the ranking is never a mystery.
+
+       Teaches what you want     up to 50  (same category = 25; matches your own words = up to 50)
+       Wants what you teach      up to 30  (two-way swap)
+       Your skill is verified    10        (only with a two-way match)
+       Free at the same time     10        (only if members list "availability")
+       Same way of meeting       5         (only if members list "mode")
+       Popular with members      up to 5   (from likes; up to 15 if you chose ratings)
+
+     We show "Strong / Good / Possible" instead of a percentage, because
+     these points are our own design choice, not a measured prediction. */
+
+  var STOP_WORDS = ["the", "and", "for", "with", "want", "learn", "learning", "how", "own",
+                    "my", "can", "teach", "some", "basics", "basic", "about", "like", "would"];
+
+  // "I want to build my own website" -> ["build", "website"]
+  function words(text) {
+    return String(text).toLowerCase().split(/[^a-z؀-ۿ]+/).filter(function (w) {
+      return w.length >= 3 && STOP_WORDS.indexOf(w) === -1;
+    });
+  }
+
+  // Do two texts share a word? "website" and "web" count as sharing (one starts the other)
+  function sharesWord(a, b) {
+    var wa = words(a);
+    var wb = words(b);
+    return wa.some(function (x) {
+      return wb.some(function (y) { return x.indexOf(y) === 0 || y.indexOf(x) === 0; });
+    });
+  }
+
+  function categoryOfSkill(name) {
+    for (var i = 0; i < skills.length; i++) {
+      if (skills[i].skill.toLowerCase() === String(name).toLowerCase()) { return skills[i].category; }
+    }
+    return "";
+  }
+
+  // sims: AI similarity of the user's own words to each member (or null)
+  function scoreMember(m, a, sims, index, maxLikes) {
+    var reasons = [];
+
+    // 1. Teaches what you want (up to 50)
+    var learn = 0;
+    var learnReason = "";
+    if (m.category === a.want) {
+      learn = 25;
+      learnReason = "Teaches in " + m.category + ", the area you want";
+    }
+    if (a.wantText) {
+      var textPoints = 0;
+      var textReason = "";
+      if (sims) {
+        // 0.30 similarity or less = 0 points, 0.65 or more = the full 50
+        textPoints = Math.round(Math.min(1, Math.max(0, (sims[index] - 0.30) / 0.35)) * 50);
+        textReason = "Close in meaning to \"" + a.wantText + "\" (AI)";
+      } else if (sharesWord(a.wantText, m.skill)) {
+        textPoints = 50;
+        textReason = "Teaches " + m.skill + ", which you asked for";
+      } else if (sharesWord(a.wantText, m.description)) {
+        textPoints = 35;
+        textReason = "Their description matches \"" + a.wantText + "\"";
+      }
+      if (textPoints > learn) {
+        learn = textPoints;
+        learnReason = textReason;
+      }
+    }
+    if (a.priority === "skill") { learn = Math.round(learn * 1.2); }   // "they teach exactly what I want"
+    if (learn > 0) { reasons.push({ text: learnReason, points: learn }); }
+
+    // 2. Wants what you teach (up to 30): a real two-way swap
+    var twoWay = 0;
+    if (m.wants) {
+      if (a.teachText && sharesWord(a.teachText, m.wants)) {
+        twoWay = 30;
+        reasons.push({ text: "Wants to learn " + m.wants + ", which you can teach", points: 30 });
+      } else if (categoryOfSkill(m.wants) === a.teach) {
+        twoWay = 15;
+        reasons.push({ text: "Wants to learn " + m.wants + ", in " + a.teach + ", the area you teach", points: 15 });
+      }
+    }
+
+    // 3. Your teaching skill is verified (10)
+    if (twoWay > 0) {
+      var verified = Game.getVerifiedSkills().filter(function (id) {
+        return sharesWord(Game.VERIFY_NAMES[id], m.wants);
+      });
+      if (verified.length) {
+        reasons.push({ text: "Your " + Game.VERIFY_NAMES[verified[0]] + " skill is verified", points: 10 });
+      }
+    }
+
+    // 4 and 5. Only if Yara's data has these fields
+    if (Array.isArray(m.availability)) {
+      var shared = m.availability.filter(function (t) { return a.time.indexOf(t) !== -1; });
+      if (shared.length) {
+        reasons.push({ text: "Also free: " + shared.join(", "), points: a.priority === "time" ? 20 : 10 });
+      }
+    }
+    if (m.mode && (m.mode === a.mode || m.mode === "either" || a.mode === "either")) {
+      reasons.push({ text: "Happy to swap " + (m.mode === "either" ? "in person or online" : m.mode), points: 5 });
+    }
+
+    // 6. Popularity (likes)
+    var likes = Number(m.likes) || 0;
+    var popular = maxLikes ? Math.round(likes / maxLikes * (a.priority === "rating" ? 15 : 5)) : 0;
+    if (popular > 0) {
+      reasons.push({ text: "Liked by " + likes + " members", points: popular });
+    }
+
+    var total = 0;
+    reasons.forEach(function (r) { total += r.points; });
+    return { member: m, reasons: reasons, total: total, fits: learn > 0 || twoWay > 0, twoWay: twoWay };
+  }
+
+  function findMatches(a, sims) {
+    var maxLikes = 0;
+    skills.forEach(function (m) { maxLikes = Math.max(maxLikes, Number(m.likes) || 0); });
+
+    return skills
+      .map(function (m, i) { return scoreMember(m, a, sims, i, maxLikes); })
+      .filter(function (s) { return s.fits; })                // must fit what they want or what they teach
+      .sort(function (x, y) {
+        return (y.total - x.total) || ((Number(y.member.likes) || 0) - (Number(x.member.likes) || 0));
+      })
+      .slice(0, 3);
+  }
+
   function showResults(a) {
     results.hidden = false;
     var message = document.getElementById("results-message");
     var cards = results.querySelector(".matches");
+    var note = document.getElementById("results-note");
 
-    // Yara's data.js defines "skills". Until it is on the site,
-    // say so instead of showing made-up matches.
     if (typeof skills === "undefined" || !Array.isArray(skills) || skills.length === 0) {
       cards.hidden = true;
-      results.querySelector(".note").hidden = true;   // "Open Why this match?" has nothing to point to yet
+      note.hidden = true;
       message.hidden = false;
-      message.textContent = "Your answers are saved. Matches will appear here as soon as the skills list " +
-        "is connected. You want to learn " + describe(a.want, a.wantText) +
-        " and can teach " + describe(a.teach, a.teachText) + ". ";
-
-      // Something useful to do meanwhile: verify the skill they can teach
-      var link = document.createElement("a");
-      link.className = "text-link";
-      link.href = "verify.html";
-      link.textContent = "Verify a skill you can teach";
-      message.appendChild(link);
+      message.textContent = "Your answers are saved, but the skills list could not be loaded, so there is no one to match with yet. ";
+      message.appendChild(link("verify.html", "Verify a skill you can teach"));
       return;
     }
 
-    // MATCHING: written in the next step, after checking the real fields in data.js
     cards.hidden = true;
+    note.hidden = true;
     message.hidden = false;
-    message.textContent = "The skills list is loaded. The matching step is being added next.";
+    message.textContent = "Finding your matches...";
+
+    // Ask the AI to compare the user's own words with every member's skill.
+    // Without typed words there is nothing to compare, so skip it.
+    var ask = a.wantText
+      ? SkillAI.similarities(a.wantText, skills.map(function (m) { return m.skill + ". " + (m.description || ""); }), 15)
+      : Promise.resolve(null);
+
+    ask.then(function (sims) {
+      drawMatches(a, findMatches(a, sims), sims !== null);
+    });
+  }
+
+  function drawMatches(a, matches, usedAI) {
+    var message = document.getElementById("results-message");
+    var cards = results.querySelector(".matches");
+    var note = document.getElementById("results-note");
+    cards.innerHTML = "";
+
+    if (matches.length === 0) {
+      message.textContent = "No member fits your answers yet. New members join all the time. ";
+      message.appendChild(link("explore.html", "Browse all skills"));
+      return;
+    }
+
+    matches.forEach(function (s) {
+      cards.appendChild(drawCard(s));
+    });
+    results.querySelector("h2").textContent = matches.length === 1
+      ? "Your top match" : "Your top " + matches.length + " matches";
+    cards.hidden = false;
+    note.hidden = false;
+    document.getElementById("feedback-form").hidden = false;
+
+    // Honest notes under the cards
+    var extras = [];
+    if (matches.length < 3) {
+      extras.push("Only " + matches.length + " member" + (matches.length === 1 ? "" : "s") + " fit your answers right now.");
+    }
+    if (usedAI) {
+      extras.push("Your own words were matched by meaning, using an AI model that runs in your browser.");
+    }
+    var hasTimes = skills.some(function (m) { return Array.isArray(m.availability); });
+    if (!hasTimes) {
+      extras.push("Members have not listed their free times yet, so mention yours (" + a.time.join(", ") + ") when you request a swap.");
+    }
+    message.textContent = extras.join(" ");
+    message.hidden = extras.length === 0;
+
+    if (a.confidence <= 2) {
+      message.hidden = false;
+      message.appendChild(document.createTextNode(" You rated your teaching confidence " + a.confidence + "/5. "));
+      message.appendChild(link("verify.html", "A short verification test can show you are ready"));
+    }
+  }
+
+  function drawCard(s) {
+    var m = s.member;
+    var li = el("li", "match-card");
+
+    var label = s.total >= 70 ? "Strong match" : s.total >= 45 ? "Good match" : "Possible match";
+    var cls = s.total >= 70 ? " strong" : s.total >= 45 ? " good" : "";
+    li.appendChild(el("p", "match-strength" + cls, label));
+    li.appendChild(el("h3", "", m.skill));
+    li.appendChild(el("p", "", "Taught by " + m.name + " · " + m.category));
+    if (s.twoWay === 30) {
+      li.appendChild(el("p", "two-way", "Two-way match: " + m.name + " wants to learn what you teach."));
+    }
+    if (m.description) {
+      li.appendChild(el("p", "match-desc", m.description));
+    }
+
+    var details = el("details");
+    details.appendChild(el("summary", "", "Why this match?"));
+    var ul = el("ul");
+    s.reasons.forEach(function (r) {
+      ul.appendChild(el("li", "", r.text + ": +" + r.points));
+    });
+    ul.appendChild(el("li", "total", "Total: " + s.total + " points"));
+    details.appendChild(ul);
+    li.appendChild(details);
+
+    li.appendChild(link("join.html#request", "Request a Swap", "btn"));
+    return li;
+  }
+
+  // Small helpers: every text goes in with textContent, never as HTML
+  function el(tag, className, text) {
+    var e = document.createElement(tag);
+    if (className) { e.className = className; }
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+
+  function link(href, text, className) {
+    var a = el("a", className || "text-link", text);
+    a.href = href;
+    return a;
   }
 
   function describe(category, text) {
-    var name = CATEGORY_NAMES[category] || category;
-    return text ? text + " (" + name + ")" : name;
+    return text ? text + " (" + category + ")" : category;
+  }
+
+  // Suggestions for the two text boxes, from the real skills list
+  function fillSuggestions() {
+    if (typeof skills === "undefined" || !Array.isArray(skills)) { return; }
+    var list = document.getElementById("skill-names");
+    list.innerHTML = "";
+    skills.forEach(function (m) {
+      var option = document.createElement("option");
+      option.value = m.skill;
+      list.appendChild(option);
+    });
   }
 
 
@@ -299,6 +523,7 @@
 
   /* ---------- 8. START ---------- */
   results.hidden = true;
+  fillSuggestions();
   loadDraft();
   showStep(false);
 

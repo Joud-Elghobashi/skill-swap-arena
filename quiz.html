@@ -65,17 +65,16 @@
           <progress id="quiz-progress" max="6" value="1">1 of 6</progress>
         </p>
 
-        <!-- Q1: what they want to learn. The category values must match
-             the "cat" codes in Yara's js/data.js -->
+        <!-- Q1: what they want to learn. The values are exactly the
+             "category" names used in Yara's js/data.js -->
         <fieldset class="question" id="q1">
           <legend>1. What do you want to learn?</legend>
           <div class="options">
-            <p><input type="radio" id="want-code" name="want" value="code" required> <label for="want-code">Coding <small>(Python, web pages)</small></label></p>
-            <p><input type="radio" id="want-design" name="want" value="design"> <label for="want-design">Design <small>(Photoshop, Figma)</small></label></p>
-            <p><input type="radio" id="want-study" name="want" value="study"> <label for="want-study">Study help <small>(Maths, physics, Excel)</small></label></p>
-            <p><input type="radio" id="want-lang" name="want" value="lang"> <label for="want-lang">Languages <small>(Arabic, French)</small></label></p>
-            <p><input type="radio" id="want-music" name="want" value="music"> <label for="want-music">Music <small>(Guitar, oud)</small></label></p>
-            <p><input type="radio" id="want-life" name="want" value="life"> <label for="want-life">Life skills <small>(Cooking, public speaking)</small></label></p>
+            <p><input type="radio" id="want-tech" name="want" value="Technology" required> <label for="want-tech">Technology <small>(Web development, Python)</small></label></p>
+            <p><input type="radio" id="want-creative" name="want" value="Creative"> <label for="want-creative">Creative <small>(Graphic design, photography)</small></label></p>
+            <p><input type="radio" id="want-lang" name="want" value="Languages"> <label for="want-lang">Languages <small>(English, Spanish)</small></label></p>
+            <p><input type="radio" id="want-business" name="want" value="Business"> <label for="want-business">Business <small>(Digital marketing)</small></label></p>
+            <p><input type="radio" id="want-life" name="want" value="Lifestyle"> <label for="want-life">Lifestyle <small>(Cooking, everyday skills)</small></label></p>
           </div>
 
           <p>
@@ -89,17 +88,16 @@
         <fieldset class="question" id="q2">
           <legend>2. What could you teach someone?</legend>
           <div class="options">
-            <p><input type="radio" id="teach-code" name="teach" value="code" required> <label for="teach-code">Coding</label></p>
-            <p><input type="radio" id="teach-design" name="teach" value="design"> <label for="teach-design">Design</label></p>
-            <p><input type="radio" id="teach-study" name="teach" value="study"> <label for="teach-study">Study help</label></p>
-            <p><input type="radio" id="teach-lang" name="teach" value="lang"> <label for="teach-lang">Languages</label></p>
-            <p><input type="radio" id="teach-music" name="teach" value="music"> <label for="teach-music">Music</label></p>
-            <p><input type="radio" id="teach-life" name="teach" value="life"> <label for="teach-life">Life skills</label></p>
+            <p><input type="radio" id="teach-tech" name="teach" value="Technology" required> <label for="teach-tech">Technology</label></p>
+            <p><input type="radio" id="teach-creative" name="teach" value="Creative"> <label for="teach-creative">Creative</label></p>
+            <p><input type="radio" id="teach-lang" name="teach" value="Languages"> <label for="teach-lang">Languages</label></p>
+            <p><input type="radio" id="teach-business" name="teach" value="Business"> <label for="teach-business">Business</label></p>
+            <p><input type="radio" id="teach-life" name="teach" value="Lifestyle"> <label for="teach-life">Lifestyle</label></p>
           </div>
 
           <p>
             <label for="teach-text">Which skill exactly? <small>(optional)</small></label><br>
-            <input type="text" id="teach-text" name="teachText" list="skill-names" maxlength="60" placeholder="e.g. Excel formulas">
+            <input type="text" id="teach-text" name="teachText" list="skill-names" maxlength="60" placeholder="e.g. Python">
           </p>
           <p class="error" id="q2-error" aria-live="polite"></p>
         </fieldset>
@@ -168,13 +166,13 @@
            The three cards below are sample content so the layout can be styled. -->
       <section id="quiz-results" class="section" aria-live="polite">
         <h2>Your top 3 matches</h2>
-        <p class="note">Scores come from your answers. Open "Why this match?" to see exactly how each score was worked out.</p>
+        <p class="note" id="results-note">Ranked by how well each member fits your answers. Open "Why this match?" to see the reasons and points.</p>
 
         <p id="results-message" class="results-message" hidden></p>
 
         <ol class="matches">
           <li class="match-card">
-            <p class="match-score"><strong>92%</strong> match</p>
+            <p class="match-strength strong">Strong match</p>
             <h3>Photoshop Basics</h3>
             <p>Layla A. · Graphic Design</p>
             <p class="two-way">Two-way match: Layla wants to learn what you teach.</p>
@@ -191,7 +189,7 @@
           </li>
 
           <li class="match-card">
-            <p class="match-score"><strong>81%</strong> match</p>
+            <p class="match-strength good">Good match</p>
             <h3>UI Sketching in Figma</h3>
             <p>Hamad R. · Architecture</p>
             <details>
@@ -205,7 +203,7 @@
           </li>
 
           <li class="match-card">
-            <p class="match-score"><strong>74%</strong> match</p>
+            <p class="match-strength">Possible match</p>
             <h3>Web Pages with HTML &amp; CSS</h3>
             <p>Sara M. · Information Technology</p>
             <details>
@@ -279,7 +277,9 @@
          <script src="js/data.js"></script>   (Yara: skills list)
          <script src="js/game.js"></script>   (Maria: XP, levels, badges, header pill)
          <script src="js/quiz.js"></script>   (Maria: steps, checking, scoring) -->
+    <script src="js/data.js"></script>
     <script src="js/game.js"></script>
+    <script src="js/ai.js"></script>
     <script src="js/quiz.js"></script>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
