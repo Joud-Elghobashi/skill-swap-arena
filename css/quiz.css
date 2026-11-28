@@ -35,6 +35,14 @@ button.btn-outline {
   border: 2px solid #DCE0EE;
 }
 
+/* Small grey helper text. Defined here because the shared
+   style.css no longer has a .note class. */
+.note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #59618A;
+}
+
 /* Error messages stay empty until quiz.js writes in them */
 .error {
   min-height: 20px;

@@ -63,20 +63,19 @@
     $("level-name").textContent = level.name;
     $("xp-now").textContent = level.xp;
 
+    // The bar shows progress inside the current level (every level is 200 XP)
     var bar = $("level-progress");
-    if (level.next) {
-      $("xp-next").textContent = level.next;
-      bar.max = level.next - level.min;
-      bar.value = level.xp - level.min;
-      bar.textContent = level.xp + " of " + level.next + " XP";
-      $("xp-to-go").textContent = (level.next - level.xp) + " XP until " + level.nextName;
-    } else {
-      $("xp-next").textContent = level.xp;     // top level: the bar is full
-      bar.max = 1;
-      bar.value = 1;
-      bar.textContent = "Top level";
-      $("xp-to-go").textContent = "You reached the top level.";
+    $("xp-next").textContent = level.next;
+    bar.max = level.next - level.min;
+    bar.value = level.xp - level.min;
+    bar.textContent = level.xp + " of " + level.next + " XP";
+
+    var toGo = (level.next - level.xp) + " XP until " + level.nextName;
+    // Also show the next rank, unless it starts at the very next level
+    if (level.nextRank && level.nextRankAt !== level.next) {
+      toGo += " · " + (level.nextRankAt - level.xp) + " XP until " + level.nextRank;
     }
+    $("xp-to-go").textContent = toGo;
 
     $("stat-requests").textContent = Game.getCount("requests");
     $("stat-badges").textContent = Game.getBadges().filter(function (b) { return b.earned; }).length;

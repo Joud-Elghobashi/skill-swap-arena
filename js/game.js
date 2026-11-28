@@ -5,53 +5,68 @@
    same XP, level, badges and streak.
 
    How other pages use it (examples):
-     Game.addXP(30, "Sent a swap request");
+     addXP(30);                                  // Joud's short form still works
+     getXP();
+     Game.addXP(30, "Sent a swap request");      // same, with a line for the activity table
      Game.addXPOnce("quiz", 50, "Finished the skill quiz");
      Game.awardBadge("swap");
-     if (Game.canClaimToday("chest")) { Game.claimToday("chest"); ... }
      Game.increment("requests");
-     Game.saveProfile({ name: "Mariam Salem", major: "Computer Science" });
+     Game.saveProfile({ name: "Mariam Salem", major: "Computer Science", joined: true });
+     Game.saveVerification("python", { knowledge: 90, practice: 80, teaching: 70 });
 
    Sections:
-   1. Settings (levels, badges)   2. Dates
-   3. Saving and loading          4. Checking saved data
-   5. XP and levels               6. Badges, daily rewards, counters
-   7. Profile details             8. Header pill
-   9. Pop-up messages             10. Start-up
+   1. Settings (ranks, badges, skills)   2. Dates
+   3. Saving and loading                 4. Checking saved data
+   5. XP and levels                      6. Badges, daily rewards, counters
+   7. Profile details                    8. Skill verification results
+   9. Header pill                        10. Pop-up messages
+   11. Start-up                          12. Joud's addXP() / getXP()
    ===================================================== */
 
 var Game = (function () {
 
   /* ---------- 1. SETTINGS ---------- */
 
-  // Each level starts at "min" XP. The gaps get bigger, like in games.
-  var LEVELS = [
-    { name: "Rookie",     min: 0   },
-    { name: "Apprentice", min: 100 },
-    { name: "Mentor",     min: 250 },
-    { name: "Expert",     min: 450 },
-    { name: "Legend",     min: 700 }
+  // A new LEVEL every 200 XP (same rule as the team's header and leaderboard).
+  // The RANK name changes every 2 levels. To change the ranks, edit only this list.
+  var XP_PER_LEVEL = 200;
+  var RANKS = [
+    { name: "Rookie",   min: 0    },   // level 1
+    { name: "Explorer", min: 200  },   // levels 2-3
+    { name: "Pro",      min: 600  },   // levels 4-5
+    { name: "Master",   min: 1000 }    // level 6 and up
   ];
 
   // Every badge on the site. The profile page draws them from this list.
   var BADGES = [
-    { id: "first",      name: "First Steps",  icon: "FS", how: "Create your profile" },
-    { id: "match",      name: "Matchmaker",   icon: "MM", how: "Finish the skill quiz" },
-    { id: "swap",       name: "Swap Starter", icon: "SS", how: "Send your first swap request" },
-    { id: "daily",      name: "Daily Visitor",icon: "DV", how: "Open the daily chest" },
-    { id: "explorer",   name: "Explorer",     icon: "EX", how: "Flip 5 skill cards" },
-    { id: "challenger", name: "Challenger",   icon: "CH", how: "Complete a weekly challenge" },
-    { id: "fire",       name: "On Fire",      icon: "OF", how: "Visit 7 days in a row" },
-    { id: "mentor",     name: "Mentor Rank",  icon: "MR", how: "Reach 250 XP" }
+    { id: "first",      name: "First Steps",     icon: "FS", how: "Create your profile" },
+    { id: "match",      name: "Matchmaker",      icon: "MM", how: "Finish the skill quiz" },
+    { id: "swap",       name: "Swap Starter",    icon: "SS", how: "Send your first swap request" },
+    { id: "verified",   name: "Verified Teacher",icon: "VT", how: "Pass a skill verification" },
+    { id: "explorer",   name: "Explorer",        icon: "EX", how: "Flip 5 skill cards" },
+    { id: "challenger", name: "Challenger",      icon: "CH", how: "Complete a weekly challenge" },
+    { id: "fire",       name: "On Fire",         icon: "OF", how: "Visit 7 days in a row" },
+    { id: "pro",        name: "Pro Rank",        icon: "PR", how: "Reach 600 XP" }
   ];
 
-  var STORAGE_KEY = "skillswap-progress";
-  var MAX_XP_PER_ACTION = 200;   // no single action is worth more than this
-  var MAX_HISTORY = 500;         // keeps the saved data small
+  // The five skills that have a verification test (verify.html)
+  var VERIFY_SKILLS = ["python", "design", "english", "math", "music"];
 
-  var state;                     // the visitor's progress (filled in section 10)
-  var listeners = [];            // functions pages register to redraw on changes
-  var warning = "";              // a message to show if saved data was rejected
+  // Pass rule for a verification: 80% overall AND at least 50% in each part.
+  // Overall = knowledge 40% + practice 40% + teaching 20%.
+  var PASS_OVERALL = 80;
+  var PASS_EACH_PART = 50;
+  var VERIFY_XP = 100;              // given once per skill, the first time it is passed
+
+  var STORAGE_KEY = "skillswap-progress";
+  var XP_KEY = "skillswap-xp";       // Joud's key: we keep the total XP here too
+  var MAX_XP_PER_ACTION = 200;       // no single action is worth more than this
+  var MAX_HISTORY = 500;             // the activity list keeps the newest 500 lines
+
+  var state;                         // the visitor's progress (filled in section 11)
+  var listeners = [];                // functions pages register to redraw on changes
+  var warning = "";                  // a message to show if saved data was rejected
+  var firstRun = false;              // true when this browser had no saved progress yet
 
 
   /* ---------- 2. DATES ----------
@@ -86,19 +101,25 @@ var Game = (function () {
   // A brand-new visitor
   function freshState() {
     return {
-      history: [],        // every XP gain: { text, xp, date }. Total XP = sum of these.
+      xp: 0,              // lifetime XP. Kept separately so trimming the history never loses XP.
+      history: [],        // the newest XP gains: { text, xp, date }
       badges: [],         // ids of earned badges
       once: {},           // one-time rewards already given, e.g. { quiz: true }
       claims: {},         // last day each daily reward was taken, e.g. { chest: "2026-11-13" }
       counts: {},         // simple counters, e.g. { requests: 2 }
       streak: 0,
       lastVisit: "",
-      profile: { joined: false, name: "", major: "", since: "", teach: [], learn: [] }
+      profile: { joined: false, name: "", major: "", since: "", teach: [], learn: [] },
+      verify: {}          // skill verification results, e.g. { python: {...} }
     };
   }
 
-  // A short "fingerprint" of the data. If someone edits the saved text by
-  // hand, the fingerprint no longer matches and we know it was changed.
+  // DATA INTEGRITY CHECK (not real security).
+  // A short "fingerprint" of the saved text. If someone edits the saved
+  // text by hand in DevTools, the fingerprint no longer matches and we
+  // notice. Someone who reads this file could still work out a new
+  // fingerprint, so it only catches casual edits and damaged data.
+  // Real protection would need a server, which this project does not have.
   function fingerprint(text) {
     var hash = 5381;
     for (var i = 0; i < text.length; i++) {
@@ -111,6 +132,7 @@ var Game = (function () {
     var text = JSON.stringify(state);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ data: text, check: fingerprint("ssa:" + text) }));
+      localStorage.setItem(XP_KEY, String(state.xp));   // so anything reading "skillswap-xp" sees the same total
     } catch (e) {
       // Storage can be full or blocked (e.g. some private windows).
       // The site still works; progress just is not kept after closing.
@@ -125,6 +147,7 @@ var Game = (function () {
       return freshState();
     }
     if (!saved) {
+      firstRun = true;
       return freshState();
     }
 
@@ -141,29 +164,61 @@ var Game = (function () {
     }
   }
 
+  // Before game.js was ready, join.html and challenges.html saved a plain
+  // number under "skillswap-xp" (temp-xp.js). The first time game.js runs
+  // in this browser, that XP is brought over once so nobody loses it.
+  function importOldXP() {
+    if (!firstRun) {
+      return;
+    }
+    var old = 0;
+    try {
+      old = parseInt(localStorage.getItem(XP_KEY), 10);
+    } catch (e) {
+      return;
+    }
+    if (Number.isInteger(old) && old > 0 && old < 100000) {
+      state.xp = old;
+      state.history.push({ text: "XP earned before the update", xp: old, date: todayString() });
+    }
+  }
+
 
   /* ---------- 4. CHECKING SAVED DATA (verification) ----------
      Even when the fingerprint matches, every value is checked.
-     Anything wrong is dropped instead of breaking the site. */
+     Anything wrong is dropped instead of breaking the site.
+     This also upgrades progress saved by the older version of game.js. */
   function cleanState(raw) {
     var s = freshState();
     if (!raw || typeof raw !== "object") {
       return s;
     }
 
+    var historySum = 0;
     if (Array.isArray(raw.history)) {
       raw.history.forEach(function (h) {
         if (h && typeof h.text === "string" && isDateString(h.date) &&
-            Number.isInteger(h.xp) && h.xp > 0 && h.xp <= MAX_XP_PER_ACTION) {
+            Number.isInteger(h.xp) && h.xp > 0 && h.xp < 100000) {
           s.history.push({ text: h.text.slice(0, 120), xp: h.xp, date: h.date });
+          historySum += h.xp;
         }
       });
+    }
+    s.history = s.history.slice(-MAX_HISTORY);
+
+    // Lifetime XP. The older version had no "xp" field and used the sum
+    // of the history, so that is the fallback. It can never be less than
+    // the history it contains.
+    if (Number.isInteger(raw.xp) && raw.xp >= 0) {
+      s.xp = Math.max(raw.xp, historySum);
+    } else {
+      s.xp = historySum;
     }
 
     if (Array.isArray(raw.badges)) {
       raw.badges.forEach(function (id) {
         if (findBadge(id) && s.badges.indexOf(id) === -1) {
-          s.badges.push(id);
+          s.badges.push(id);   // old badges that no longer exist (e.g. "mentor") are dropped
         }
       });
     }
@@ -197,6 +252,13 @@ var Game = (function () {
       s.profile.teach = cleanList(p.teach);
       s.profile.learn = cleanList(p.learn);
     }
+
+    if (raw.verify && typeof raw.verify === "object") {
+      VERIFY_SKILLS.forEach(function (skill) {
+        var r = cleanResult(raw.verify[skill]);
+        if (r) { s.verify[skill] = r; }
+      });
+    }
     return s;
   }
 
@@ -207,72 +269,104 @@ var Game = (function () {
                .slice(0, 20);
   }
 
-
-  /* ---------- 5. XP AND LEVELS ---------- */
-
-  // Total XP is never stored on its own. It is always the sum of the
-  // history, so the number and the history can never disagree.
-  function getXP() {
-    var total = 0;
-    state.history.forEach(function (h) { total += h.xp; });
-    return total;
+  function isPercent(n) {
+    return typeof n === "number" && isFinite(n) && n >= 0 && n <= 100;
   }
 
-  // Works for any XP number (used by the leaderboard too)
-  function levelFor(xp) {
-    var index = 0;
-    for (var i = 0; i < LEVELS.length; i++) {
-      if (xp >= LEVELS[i].min) { index = i; }
-    }
-    var current = LEVELS[index];
-    var next = LEVELS[index + 1] || null;
-    var percent = 100;
-    if (next) {
-      percent = Math.round((xp - current.min) / (next.min - current.min) * 100);
-    }
+  // One skill's saved verification result
+  function cleanResult(r) {
+    if (!r || typeof r !== "object" || !r.last || !r.best) { return null; }
+    var last = cleanScore(r.last);
+    var best = cleanScore(r.best);
+    if (!last || !best || !Number.isInteger(r.attempts) || r.attempts < 1) { return null; }
     return {
-      number: index + 1,            // 1 to 5
-      name: current.name,
+      attempts: r.attempts,
+      passed: r.passed === true,
+      passedDate: isDateString(r.passedDate) ? r.passedDate : "",
+      last: last,
+      best: best
+    };
+  }
+
+  function cleanScore(sc) {
+    if (!sc || !isPercent(sc.knowledge) || !isPercent(sc.practice) ||
+        !isPercent(sc.teaching) || !isDateString(sc.date)) {
+      return null;
+    }
+    return scoreFrom(sc.knowledge, sc.practice, sc.teaching, sc.date);
+  }
+
+
+  /* ---------- 5. XP AND LEVELS ---------- */
+  function getXP() {
+    return state.xp;
+  }
+
+  function rankFor(xp) {
+    var index = 0;
+    for (var i = 0; i < RANKS.length; i++) {
+      if (xp >= RANKS[i].min) { index = i; }
+    }
+    return index;
+  }
+
+  // Everything about a level, for any XP number (also used by tests.html)
+  function levelFor(xp) {
+    var number = Math.floor(xp / XP_PER_LEVEL) + 1;   // 0-199 -> 1, 200-399 -> 2 ...
+    var levelStart = (number - 1) * XP_PER_LEVEL;
+    var r = rankFor(xp);
+    var nextRank = RANKS[r + 1] || null;
+    return {
+      number: number,
+      name: RANKS[r].name,                    // the rank shown in the header
       xp: xp,
-      min: current.min,
-      next: next ? next.min : null, // XP needed for the next level (null at the top)
-      nextName: next ? next.name : null,
-      percent: percent              // how full the bar is
+      min: levelStart,                        // XP where this level started
+      next: levelStart + XP_PER_LEVEL,        // XP where the next level starts
+      nextName: "Level " + (number + 1),
+      percent: Math.floor((xp - levelStart) / XP_PER_LEVEL * 100),   // how full the bar is
+      nextRank: nextRank ? nextRank.name : null,
+      nextRankAt: nextRank ? nextRank.min : null
     };
   }
 
   function getLevel() {
-    return levelFor(getXP());
+    return levelFor(state.xp);
+  }
+
+  function isValidAmount(amount) {
+    return Number.isInteger(amount) && amount > 0 && amount <= MAX_XP_PER_ACTION;
   }
 
   function addXP(amount, text) {
-    if (!Number.isInteger(amount) || amount <= 0 || amount > MAX_XP_PER_ACTION) {
+    if (!isValidAmount(amount)) {
       console.warn("Game.addXP: amount must be a whole number from 1 to " + MAX_XP_PER_ACTION);
       return false;
     }
-    var before = getLevel().number;
+    var before = getLevel();
 
+    state.xp += amount;
     state.history.push({ text: String(text || "XP earned").slice(0, 120), xp: amount, date: todayString() });
     if (state.history.length > MAX_HISTORY) {
-      state.history.shift();   // drop the oldest
+      state.history.shift();   // drop the oldest LINE; the XP total is not affected
     }
     save();
     toast("+" + amount + " XP", text);
 
     var after = getLevel();
-    if (after.number > before) {
-      showLevelUp(after);
+    if (after.number > before.number) {
+      showLevelUp(after, after.name !== before.name);
     }
-    if (after.xp >= 250) {
-      awardBadge("mentor");
+    if (after.xp >= 600) {
+      awardBadge("pro");
     }
     changed();
     return true;
   }
 
-  // Gives XP only the first time a key is used, e.g. the quiz reward
+  // Gives XP only the first time a key is used, e.g. the quiz reward.
+  // The amount is checked FIRST, so a mistake does not use up the reward.
   function addXPOnce(key, amount, text) {
-    if (state.once[key]) {
+    if (state.once[key] || !isValidAmount(amount)) {
       return false;
     }
     state.once[key] = true;
@@ -343,7 +437,7 @@ var Game = (function () {
 
 
   /* ---------- 7. PROFILE DETAILS ----------
-     Joud's Join form calls saveProfile; the profile page reads getProfile. */
+     Joud's Join form can call saveProfile; the profile page reads getProfile. */
   function getProfile() {
     // A copy, so other code cannot change the state by accident
     return JSON.parse(JSON.stringify(state.profile));
@@ -390,7 +484,71 @@ var Game = (function () {
   }
 
 
-  /* ---------- 8. HEADER PILL ----------
+  /* ---------- 8. SKILL VERIFICATION RESULTS ----------
+     verify.js marks the test; game.js works out the overall score,
+     applies the pass rule, saves the result and gives the rewards.
+     Keeping the rule here means every page uses the same one. */
+
+  // Builds one score record. Each part is a percentage (0-100).
+  function scoreFrom(knowledge, practice, teaching, date) {
+    var overall = Math.round(knowledge * 0.4 + practice * 0.4 + teaching * 0.2);
+    var passed = overall >= PASS_OVERALL &&
+                 knowledge >= PASS_EACH_PART &&
+                 practice >= PASS_EACH_PART &&
+                 teaching >= PASS_EACH_PART;
+    return {
+      knowledge: knowledge, practice: practice, teaching: teaching,
+      overall: overall, passed: passed, date: date
+    };
+  }
+
+  // Returns the saved score record, or null if the input was wrong
+  function saveVerification(skill, parts) {
+    if (VERIFY_SKILLS.indexOf(skill) === -1 || !parts ||
+        !isPercent(parts.knowledge) || !isPercent(parts.practice) || !isPercent(parts.teaching)) {
+      console.warn("Game.saveVerification: unknown skill or a part is not 0-100");
+      return null;
+    }
+    var score = scoreFrom(parts.knowledge, parts.practice, parts.teaching, todayString());
+    var r = state.verify[skill];
+
+    if (!r) {
+      r = { attempts: 0, passed: false, passedDate: "", last: score, best: score };
+      state.verify[skill] = r;
+    }
+    r.attempts++;
+    r.last = score;
+    if (score.overall > r.best.overall) {
+      r.best = score;
+    }
+    var firstPass = score.passed && !r.passed;
+    if (firstPass) {
+      r.passed = true;            // once passed, it stays passed even if a retake scores lower
+      r.passedDate = score.date;
+    }
+    save();
+
+    if (firstPass) {
+      addXPOnce("verify-" + skill, VERIFY_XP, "Passed the " + skill + " verification");
+      awardBadge("verified");
+    }
+    changed();
+    return score;
+  }
+
+  function getVerification(skill) {
+    var r = state.verify[skill];
+    return r ? JSON.parse(JSON.stringify(r)) : null;
+  }
+
+  function getVerifiedSkills() {
+    return VERIFY_SKILLS.filter(function (skill) {
+      return state.verify[skill] && state.verify[skill].passed;
+    });
+  }
+
+
+  /* ---------- 9. HEADER PILL ----------
      Fills the slots in Shaima's header. Pages without the header are skipped. */
   function renderHeader() {
     var level = getLevel();
@@ -421,8 +579,9 @@ var Game = (function () {
   }
 
 
-  /* ---------- 9. POP-UP MESSAGES (styled in css/game.css) ---------- */
+  /* ---------- 10. POP-UP MESSAGES (styled in css/game.css) ---------- */
   function toast(big, small, kind) {
+    if (!document.body) { return; }
     var box = document.getElementById("game-toasts");
     if (!box) {
       box = document.createElement("div");
@@ -446,7 +605,9 @@ var Game = (function () {
     }, 3000);
   }
 
-  function showLevelUp(level) {
+  // newRank is true when the rank name changed too (e.g. Explorer -> Pro)
+  function showLevelUp(level, newRank) {
+    if (!document.body) { return; }
     var old = document.getElementById("game-levelup");
     if (old) { old.remove(); }
 
@@ -465,10 +626,16 @@ var Game = (function () {
 
     var title = document.createElement("h2");
     title.id = "levelup-title";
-    title.textContent = "You're now " + (/^[AEIOU]/.test(level.name) ? "an " : "a ") + level.name + "!";
+    if (newRank) {
+      title.textContent = "You're now " + (/^[AEIOU]/.test(level.name) ? "an " : "a ") + level.name + "!";
+    } else {
+      title.textContent = "Level " + level.number + " reached!";
+    }
 
     var text = document.createElement("p");
-    text.textContent = level.next ? "Next level at " + level.next + " XP." : "You reached the top level.";
+    text.textContent = level.nextRank
+      ? (level.nextRankAt - level.xp) + " XP until " + level.nextRank + "."
+      : "You are a Master. Keep levelling up!";
 
     var btn = document.createElement("button");
     btn.type = "button";
@@ -496,7 +663,7 @@ var Game = (function () {
   }
 
 
-  /* ---------- 10. START-UP ---------- */
+  /* ---------- 11. START-UP ---------- */
 
   // Streak: yesterday -> +1, today -> no change, a gap -> start again at 1
   function updateStreak() {
@@ -510,7 +677,6 @@ var Game = (function () {
       state.streak = 1;
     }
     state.lastVisit = today;
-    save();
   }
 
   // Download a copy of the progress as a .json file
@@ -533,12 +699,17 @@ var Game = (function () {
   }
 
   state = load();
+  importOldXP();
   updateStreak();
+  save();
 
   // Run once the page's HTML is ready
   function start() {
     if (state.streak >= 7) {
       awardBadge("fire");
+    }
+    if (state.xp >= 600) {
+      awardBadge("pro");
     }
     renderHeader();
     if (warning) {
@@ -562,7 +733,8 @@ var Game = (function () {
 
   /* The functions other files can use. Everything else stays private. */
   return {
-    LEVELS: LEVELS,
+    RANKS: RANKS,
+    VERIFY_SKILLS: VERIFY_SKILLS,
     addXP: addXP,
     addXPOnce: addXPOnce,
     hasDone: hasDone,
@@ -582,13 +754,31 @@ var Game = (function () {
     saveProfile: saveProfile,
     addSkill: addSkill,
     removeSkill: removeSkill,
+    saveVerification: saveVerification,
+    getVerification: getVerification,
+    getVerifiedSkills: getVerifiedSkills,
     onChange: onChange,
     toast: toast,
     exportData: exportData,
     reset: reset,
     // for tests.html only
     _daysBetween: daysBetween,
-    _cleanState: cleanState
+    _cleanState: cleanState,
+    _scoreFrom: scoreFrom
   };
 
 })();
+
+
+/* ---------- 12. JOUD'S addXP() / getXP() ----------
+   join.js and challenges.js call addXP(amount) and getXP() without "Game.".
+   These two lines make those calls go into the same system, so there is
+   only ONE XP counter on the whole site. When game.js is loaded,
+   temp-xp.js is no longer needed. */
+function addXP(amount, text) {
+  return Game.addXP(amount, text || "XP earned");
+}
+
+function getXP() {
+  return Game.getXP();
+}
