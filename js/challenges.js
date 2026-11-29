@@ -1,11 +1,11 @@
 /* =====================================================
    challenges.js - Challenges page 
-   1. Temporary XP   2. Leaderboard   3. Challenges   4. Reward wheel
+   1. XP   2. Leaderboard   3. Challenges   4. Reward wheel
    ===================================================== */
 
 
 /* ---------- 1. XP ----------
-   getXP() and addXP() come from temp-xp.js (loaded before this file). */
+getXP() and addXP() come from game.js (loaded before this file). */
 
 /* ---------- 2. LEADERBOARD ---------- */
 
@@ -83,7 +83,8 @@ function setUpChallenge(card) {
     } else if (state === "active") {             // active -> done, and give the XP
       localStorage.setItem(saveName, "done");
       show("done");
-      addXP(reward);
+      addXP(reward, "Completed a challenge");
+      Game.awardBadge("challenger");
       updateBoard();
     }
   });
@@ -127,7 +128,7 @@ spinButton.addEventListener("click", function () {
   setTimeout(function () {
     var prize = prizes[pick];
     result.textContent = "You won " + prize + " XP!";
-    addXP(prize);
+    addXP(prize, "Reward wheel prize");
     updateBoard();
     localStorage.setItem("skillswap-spin-day", today);
   }, 4000);

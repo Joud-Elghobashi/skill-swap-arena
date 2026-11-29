@@ -12,6 +12,7 @@
   <!-- Every page links style.css first, then its own CSS file -->
   <link rel="stylesheet" type="text/css" href="css/style.css">
   <link rel="stylesheet" type="text/css" href="css/join.css">
+  <link rel="stylesheet" type="text/css" href="css/game.css">
 
 <body>
 
@@ -190,13 +191,9 @@
 
       <div class="field">
         <label for="swap-with">Swap with</label>
-        <!-- TEMPORARY: Member 2's data.js will fill this list later -->
+        <!-- The members are added by join.js, from data.js -->
         <select id="swap-with" name="swapWith" required>
           <option value="">Choose a member</option>
-          <option value="layla">Layla: Photoshop basics</option>
-          <option value="omar">Omar: Python for beginners</option>
-          <option value="noor">Noor: Conversational French</option>
-          <option value="khalid">Khalid: Guitar chords</option>
         </select>
         <p class="error"></p>
       </div>
@@ -225,6 +222,7 @@
         <label for="swap-time">Time</label>
         <input type="time" id="swap-time" name="swapTime" min="08:00" max="22:00" required>
         <p class="hint">Between 8:00 and 22:00</p>
+        <p class="error"></p>
       </div>
 
       <div class="field">
@@ -312,7 +310,8 @@
     document.getElementById("year").textContent = today.getFullYear();
   </script>
 
-  <script src="js/temp-xp.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
   <script src="js/join.js"></script>
 
 </body>

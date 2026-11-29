@@ -204,7 +204,15 @@ joinForm.addEventListener("submit", function (event) {
   if (allOk) {
     var fullName = document.getElementById("full-name").value.trim();
     var firstName = fullName.split(" ")[0];      // the first word of the name
-    addXP(40);
+    addXP(40, "Created your profile");
+    Game.saveProfile({
+      name: fullName,
+      major: document.getElementById("describe").options[document.getElementById("describe").selectedIndex].text,
+      teach: [document.getElementById("teach").value],
+      learn: [document.getElementById("learn").value],
+      joined: true
+    });
+    Game.awardBadge("first");
 
     joinForm.innerHTML =
       "<h2>Welcome, " + firstName + "! +40 XP</h2>" +
@@ -215,12 +223,21 @@ joinForm.addEventListener("submit", function (event) {
 
 /* =====================================================
    REQUEST A SWAP FORM
-   5. Slider and counter   6. Checks
+   5. Member list, slider and counter   6. Checks
    7. Check when leaving a box   8. Check when submitting
    ===================================================== */
 
 
-/* ---------- 5. SLIDER TEXT AND CHARACTER COUNTER ---------- */
+/* ---------- 5. MEMBER LIST, SLIDER TEXT AND CHARACTER COUNTER ---------- */
+
+// Fill the "Swap with" menu from the skills list in data.js
+var swapSelect = document.getElementById("swap-with");
+for (var s = 0; s < skills.length; s++) {
+  var option = document.createElement("option");
+  option.value = skills[s].id;
+  option.textContent = skills[s].name + ": " + skills[s].skill;   // e.g. "Sara: Web Development"
+  swapSelect.appendChild(option);
+}
 
 // Move the "60 minutes" text when the slider moves
 var slider = document.getElementById("length");
@@ -337,10 +354,13 @@ requestForm.addEventListener("submit", function (event) {
 
   if (allOk) {
     // Collect the answers to show a summary
-    addXP(30);
     var select = document.getElementById("swap-with");
-    var member = select.options[select.selectedIndex].text;   // the visible text, e.g. "Layla: Photoshop basics"
-    var memberName = member.split(":")[0];                    // just "Layla"
+    var member = select.options[select.selectedIndex].text;   // the visible text, e.g. "Sara: Web Development"
+    var memberName = member.split(":")[0];     // just "Sara"             
+
+    addXP(30, "Sent a swap request to " + memberName);
+    Game.increment("requests");
+    Game.awardBadge("swap");
 
     var place = "in person";
     if (document.getElementById("online").checked) { place = "online"; }
