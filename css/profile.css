@@ -1,0 +1,503 @@
+/* =====================================================
+   profile.css - the My Profile page (Member 3: Maria)
+   Loaded AFTER style.css, so it reuses Shaima's colours,
+   font and .btn buttons.
+
+   1. Small shared pieces   2. Player card
+   3. My skills             4. Badges
+   5. Activity table        6. Your data
+   7. Phones
+   ===================================================== */
+
+
+/* ---------- 1. SMALL SHARED PIECES ---------- */
+.eyebrow {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #59618A;
+}
+
+/* <button> has a browser border and font; .btn in style.css was made for <a> */
+button.btn {
+  border: none;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ...but the outline button keeps its border */
+button.btn-outline {
+  border: 2px solid #DCE0EE;
+}
+
+/* Small grey helper text. Defined here because the shared
+   style.css no longer has a .note class. */
+.note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #59618A;
+}
+
+.error {
+  display: block;
+  min-height: 20px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #D3303F;
+}
+
+/* The white boxes used for skills, the table and your data */
+.skill-box,
+#activity-table,
+#your-data {
+  background-color: #FFFFFF;
+  border: 1px solid #DCE0EE;
+  border-radius: 16px;
+}
+
+
+/* ---------- 2. PLAYER CARD ----------
+   A dark "game card". position: relative lets us place the
+   decorative orange ring (::after) in its top-right corner. */
+#player-card {
+  position: relative;
+  overflow: hidden;           /* cuts off the part of the ring outside the card */
+  max-width: 560px;
+  margin-top: 24px;
+  padding: 28px;
+  background-color: #141A33;
+  border-radius: 22px;
+  color: #FFFFFF;
+}
+
+#player-card::after {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 200px;
+  height: 200px;
+  border: 30px solid #FF6B14;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+
+/* The initials in an orange rounded square, slightly tilted */
+.player-avatar {
+  display: inline-block;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 16px;
+  background-color: #FF6B14;
+  border-radius: 22px;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 84px;          /* same as the height: centres the text vertically */
+  color: #141A33;             /* dark initials: white on orange is too hard to read */
+  text-align: center;
+  transform: rotate(-4deg);
+}
+
+#player-card h2 {
+  font-size: 32px;
+}
+
+#player-about {
+  margin-bottom: 18px;
+  color: #B7C0CE;
+}
+
+#player-card .note {
+  color: #B7C0CE;
+}
+
+/* The XP bar: gold on a dark track.
+   Chrome/Edge use the -webkit- parts, Firefox uses -moz-. */
+#level-progress {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 10px;
+  background-color: #3A4470;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+#level-progress::-webkit-progress-bar {
+  background-color: #3A4470;
+  border-radius: 10px;
+}
+
+#level-progress::-webkit-progress-value {
+  background-color: #E3A008;
+  border-radius: 10px;
+}
+
+#level-progress::-moz-progress-bar {
+  background-color: #E3A008;
+  border-radius: 10px;
+}
+
+/* Quick stats: three boxes in a row (Flexbox shares the width equally) */
+.quick-stats {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  list-style-type: none;
+}
+
+.quick-stats li {
+  flex: 1;                    /* each box takes an equal share */
+  padding: 12px 6px;
+  background-color: #232B4F;
+  border-radius: 12px;
+  font-size: 13px;
+  text-align: center;
+  color: #B7C0CE;
+}
+
+.quick-stats strong {
+  display: block;
+  font-size: 26px;
+  color: #FFFFFF;
+}
+
+#join-prompt .btn {
+  margin-bottom: 0;
+}
+
+
+/* ---------- 3. MY SKILLS ----------
+   Grid with two columns; the heading spans both. */
+#my-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+#my-skills h2 {
+  grid-column: 1 / -1;        /* from the first line to the last = full width */
+}
+
+.skill-box {
+  padding: 22px;
+}
+
+.skill-box h3 {
+  margin-bottom: 12px;
+}
+
+/* Each skill is a rounded chip */
+.skill-box ul {
+  display: flex;
+  flex-wrap: wrap;            /* chips go onto a new line when there is no room */
+  gap: 8px;
+  margin-bottom: 16px;
+  list-style-type: none;
+}
+
+.skill-box li {
+  padding: 6px 8px 6px 14px;
+  background-color: #F4F6FB;
+  border: 1.5px solid #DCE0EE;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* The small round × */
+.skill-box li button {
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+  padding: 0;
+  background-color: #DCE0EE;
+  border: none;
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 24px;
+  color: #141A33;
+  cursor: pointer;
+}
+
+.skill-box li button:hover {
+  background-color: #D3303F;
+  color: #FFFFFF;
+}
+
+.skill-box label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.skill-box input[type="text"] {
+  width: 60%;
+  margin: 6px 6px 0 0;
+  padding: 11px 12px;
+  border: 2px solid #DCE0EE;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.skill-box input[type="text"]:focus {
+  outline: none;
+  border-color: #2F4BFF;
+}
+
+.skill-box .btn {
+  padding: 11px 18px;
+  margin: 0;
+}
+
+
+/* ---------- 4. BADGES ----------
+   Grid: as many 130px columns as fit on the screen. */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.badge {
+  margin: 0;                  /* <figure> has a browser margin */
+  padding: 14px 6px;
+  text-align: center;
+  font-size: 13px;
+  color: #59618A;
+  transition: transform 0.2s;
+}
+
+.badge:hover {
+  transform: translateY(-3px);
+}
+
+.badge strong {
+  font-size: 14px;
+  color: #141A33;
+}
+
+/* clip-path cuts the square into a hexagon.
+   The six points go clockwise from the top centre. */
+.badge-icon {
+  width: 64px;
+  height: 72px;
+  margin: 0 auto 10px auto;
+  background-color: #E3A008;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 72px;
+  color: #3A2700;
+}
+
+/* Locked badges: grey and faded */
+.badge.locked .badge-icon {
+  background-color: #DCE0EE;
+  color: #59618A;
+}
+
+/* Locked badges: only the icon is greyed out. The caption keeps its
+   normal colour, because faded text is too hard to read. */
+
+
+/* ---------- 5. ACTIVITY TABLE ---------- */
+#activity-table {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: separate;  /* keeps the rounded corners of the white box */
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+#activity-table caption {
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+#activity-table th {
+  padding: 12px 16px;
+  border-bottom: 1px solid #DCE0EE;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: left;
+  color: #59618A;
+}
+
+#activity-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #DCE0EE;
+}
+
+#activity-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* nth-child(2) = the second column, XP: green, bold, lined up on the right */
+#activity-table td:nth-child(2),
+#activity-table th:nth-child(2) {
+  text-align: right;
+}
+
+#activity-table td:nth-child(2) {
+  font-weight: 700;
+  color: #0B7A5A;
+}
+
+#activity-table td:nth-child(3) {
+  color: #59618A;
+  white-space: nowrap;        /* keeps "13 Nov 2026" on one line */
+}
+
+#activity-table tbody tr:hover {
+  background-color: #F4F6FB;
+}
+
+#activity-empty {
+  margin-top: 12px;
+}
+
+
+/* ---------- 6. YOUR DATA ---------- */
+#your-data {
+  margin-top: 96px;
+  padding: 24px;
+}
+
+#your-data p {
+  margin-top: 10px;
+  color: #59618A;
+}
+
+/* Reset is the risky button, so it turns red on hover */
+#btn-reset:hover {
+  border-color: #D3303F;
+  color: #D3303F;
+}
+
+
+/* ---------- 7. PHONES ---------- */
+@media screen and (max-width: 760px) {
+  #player-card {
+    padding: 22px;
+  }
+
+  #my-skills {
+    grid-template-columns: 1fr;   /* the two skill boxes stack */
+  }
+
+  .skill-box input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+  }
+
+  #activity-table th,
+  #activity-table td {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    transition: none;
+  }
+}
+
+
+/* ---------- 8. ADDED IN THE JS STAGE ---------- */
+
+/* "Nothing added yet." in an empty skill list: plain grey text, not a chip */
+.skill-box li.empty {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  font-weight: 400;
+  color: #59618A;
+}
+
+/* The hidden attribute must win over display rules above */
+[hidden] {
+  display: none !important;
+}
+
+
+/* ---------- 9. SKILL PASSPORT ----------
+   Each skill is one row: name, status, button (Grid lines them up). */
+.passport-list {
+  margin-top: 18px;
+  padding: 0;
+  list-style-type: none;
+  background-color: #FFFFFF;
+  border: 1px solid #DCE0EE;
+  border-radius: 16px;
+}
+
+.passport-item {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 130px;   /* fixed last column, so every row lines up */
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #DCE0EE;
+}
+
+.passport-item:last-child {
+  border-bottom: none;
+}
+
+.passport-name {
+  font-weight: 800;
+}
+
+.passport-status {
+  font-size: 14px;
+  color: #59618A;
+}
+
+.passport-item.verified .passport-status {
+  font-weight: 700;
+  color: #0B7A5A;
+}
+
+.passport-item .btn,
+.passport-item .text-link {
+  justify-self: end;
+}
+
+.passport-item .btn {
+  margin: 0;
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+@media screen and (max-width: 760px) {
+  .passport-item {
+    grid-template-columns: 1fr;   /* name, status and button stack */
+    gap: 6px;
+  }
+
+  .passport-item .btn,
+  .passport-item .text-link {
+    justify-self: start;
+  }
+}
+
+
+/* Footer headings are <h3> (the validator flags <h4> after <h2>).
+   Same look as Shaima's footer rule, so the footer is styled whether
+   style.css uses .footer-column h3 or still .footer-column h4. */
+.footer-column h3 {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #141A33;
+}

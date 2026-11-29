@@ -1,0 +1,94 @@
+/* =====================================================
+   tests.css - the team's test page (Member 3: Maria)
+   ===================================================== */
+
+.eyebrow {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #59618A;
+}
+
+.lead {
+  max-width: 760px;
+  line-height: 1.55;
+}
+
+.note {
+  font-size: 14px;
+  color: #59618A;
+}
+
+button.btn {
+  border: none;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* The big "28 of 28 checks passed" line */
+.summary {
+  display: inline-block;
+  margin: 22px 0 14px 0;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 20px;
+  font-weight: 800;
+  background-color: #DCE0EE;
+}
+
+.summary.all-pass  { background-color: #DDF5EC; color: #0B7A5A; }
+.summary.some-fail { background-color: #FDE3E5; color: #D3303F; }
+
+#results {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+  background-color: #FFFFFF;
+  font-size: 14px;
+}
+
+#results caption {
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+#results th,
+#results td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #DCE0EE;
+  text-align: left;
+  vertical-align: top;
+}
+
+#results th {
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #59618A;
+}
+
+#results td:nth-child(3),
+#results td:nth-child(4) {
+  font-family: Consolas, "Courier New", monospace;
+  word-break: break-word;
+}
+
+#results tr.pass td:last-child { font-weight: 700; color: #0B7A5A; }
+#results tr.fail td            { background-color: #FDE3E5; }
+#results tr.fail td:last-child { font-weight: 700; color: #A61B29; }
+
+/* The game's pop-ups would flash on every test, so they are hidden here */
+#game-toasts,
+#game-levelup {
+  display: none !important;
+}
+
+@media screen and (max-width: 760px) {
+  #results {
+    display: block;
+    overflow-x: auto;           /* the wide table scrolls sideways on phones */
+  }
+}

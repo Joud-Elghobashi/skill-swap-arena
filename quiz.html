@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <!-- Without this line phones zoom out and the @media rules never apply -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Answer a few quick questions and Skill Swap Arena finds the three people whose skills fit yours best.">
+    <title>Skill Quiz | skillswap</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/quiz.css">
+    <link rel="stylesheet" type="text/css" href="css/game.css">
+  </head>
+
+  <body>
+
+    <!-- SHARED HEADER (copied from page-template.html, class="current" on Quiz) -->
+    <header id="top">
+      <div class="top-bar">
+        <div class="container top-row">
+          <div class="head-left">
+            <a class="logo" href="index.html"><span class="logo-dots"></span>skillswap</a>
+          </div>
+          <div class="head-center">
+            <ul class="menu">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="explore.html">Explore</a></li>
+              <li><a class="current" href="quiz.html">Quiz</a></li>
+              <li><a href="challenges.html">Challenges</a></li>
+              <li><a href="profile.html">Profile</a></li>
+              <li><a href="join.html">Join</a></li>
+            </ul>
+          </div>
+          <div class="head-right">
+            <a class="profile-pill" href="profile.html">
+              <span class="avatar"><img src="images/user.svg" alt="Profile" width="22" height="22"></span>
+              <span class="pill-info"><strong id="rank">Rookie</strong><span class="mini-track"><span class="mini-fill" id="xp-bar" style="width:0%"></span></span></span>
+              <span class="pill-stats"><strong><span id="xp-total">0</span> XP</strong><span class="streak-line"><img class="flame" src="images/flame.svg" alt="" width="14" height="14"> <span id="streak-days">0</span> days</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+
+      <!-- ===== 1. INTRO ===== -->
+      <section id="quiz-intro" class="section">
+        <p class="eyebrow">Matchmaker</p>
+        <h1>Find your perfect swap partner</h1>
+        <p>Six quick questions. We compare your answers with every skill on Skill Swap Arena and show your three best matches, with the reasons for each one.</p>
+        <p class="note">Takes about one minute. Finishing the quiz for the first time earns <strong>+50 XP</strong> and the <strong>Matchmaker</strong> badge.</p>
+      </section>
+
+      <!-- ===== 2. THE QUIZ FORM =====
+           Stage 1: every question is visible, one after the other.
+           Stage 3 (JS): only one fieldset is shown at a time, with Next and Back,
+           and nothing moves on until the question is answered. -->
+      <form id="quiz-form" action="#" method="get" novalidate>
+
+        <!-- Progress: Stage 3 updates the value as the user moves on -->
+        <p>
+          <label for="quiz-progress">Question <span id="q-number">1</span> of 6</label>
+          <progress id="quiz-progress" max="6" value="1">1 of 6</progress>
+        </p>
+
+        <!-- Q1: what they want to learn. The values are exactly the
+             "category" names used in Yara's js/data.js -->
+        <fieldset class="question" id="q1">
+          <legend>1. What do you want to learn?</legend>
+          <div class="options">
+            <p><input type="radio" id="want-tech" name="want" value="Technology" required> <label for="want-tech">Technology <small>(Web development, Python)</small></label></p>
+            <p><input type="radio" id="want-creative" name="want" value="Creative"> <label for="want-creative">Creative <small>(Graphic design, photography)</small></label></p>
+            <p><input type="radio" id="want-lang" name="want" value="Languages"> <label for="want-lang">Languages <small>(English, Spanish)</small></label></p>
+            <p><input type="radio" id="want-business" name="want" value="Business"> <label for="want-business">Business <small>(Digital marketing)</small></label></p>
+            <p><input type="radio" id="want-life" name="want" value="Lifestyle"> <label for="want-life">Lifestyle <small>(Cooking, everyday skills)</small></label></p>
+          </div>
+
+          <p>
+            <label for="want-text">In your own words, what exactly do you want to learn? <small>(optional)</small></label><br>
+            <input type="text" id="want-text" name="wantText" list="skill-names" maxlength="60" placeholder="e.g. I want to build my own website">
+          </p>
+          <p class="error" id="q1-error" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- Q2: what they can teach -->
+        <fieldset class="question" id="q2">
+          <legend>2. What could you teach someone?</legend>
+          <div class="options">
+            <p><input type="radio" id="teach-tech" name="teach" value="Technology" required> <label for="teach-tech">Technology</label></p>
+            <p><input type="radio" id="teach-creative" name="teach" value="Creative"> <label for="teach-creative">Creative</label></p>
+            <p><input type="radio" id="teach-lang" name="teach" value="Languages"> <label for="teach-lang">Languages</label></p>
+            <p><input type="radio" id="teach-business" name="teach" value="Business"> <label for="teach-business">Business</label></p>
+            <p><input type="radio" id="teach-life" name="teach" value="Lifestyle"> <label for="teach-life">Lifestyle</label></p>
+          </div>
+
+          <p>
+            <label for="teach-text">Which skill exactly? <small>(optional)</small></label><br>
+            <input type="text" id="teach-text" name="teachText" list="skill-names" maxlength="60" placeholder="e.g. Python">
+          </p>
+          <p class="error" id="q2-error" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- Q3: how good they are at the skill they teach -->
+        <fieldset class="question" id="q3">
+          <legend>3. How confident are you in the skill you would teach?</legend>
+          <p>
+            <label for="confidence">1 = I know the basics, 5 = I could teach a full course</label><br>
+            <input type="range" id="confidence" name="confidence" min="1" max="5" step="1" value="3">
+            <output id="confidence-out" for="confidence">3</output>
+          </p>
+          <p class="error" id="q3-error" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- Q4: how they like to meet -->
+        <fieldset class="question" id="q4">
+          <legend>4. How do you like to swap?</legend>
+          <div class="options">
+            <p><input type="radio" id="mode-person" name="mode" value="person" required> <label for="mode-person">In person</label></p>
+            <p><input type="radio" id="mode-online" name="mode" value="online"> <label for="mode-online">Online call</label></p>
+            <p><input type="radio" id="mode-either" name="mode" value="either"> <label for="mode-either">Either is fine</label></p>
+          </div>
+          <p class="error" id="q4-error" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- Q5: when they are free. Checkboxes, because people can pick more than one -->
+        <fieldset class="question" id="q5">
+          <legend>5. When are you usually free? <small>(pick all that apply)</small></legend>
+          <div class="options">
+            <p><input type="checkbox" id="time-morning" name="time" value="morning"> <label for="time-morning">Mornings <small>(before 12 pm)</small></label></p>
+            <p><input type="checkbox" id="time-afternoon" name="time" value="afternoon"> <label for="time-afternoon">Afternoons <small>(12 to 5 pm)</small></label></p>
+            <p><input type="checkbox" id="time-evening" name="time" value="evening"> <label for="time-evening">Evenings <small>(after 5 pm)</small></label></p>
+            <p><input type="checkbox" id="time-weekend" name="time" value="weekend"> <label for="time-weekend">Weekends</label></p>
+          </div>
+          <p class="error" id="q5-error" aria-live="polite"></p>
+        </fieldset>
+
+        <!-- Q6: what matters most. Used to weigh the score -->
+        <fieldset class="question" id="q6">
+          <legend>6. What matters most to you in a swap partner?</legend>
+          <div class="options">
+            <p><input type="radio" id="prio-skill" name="priority" value="skill" required> <label for="prio-skill">They teach exactly what I want</label></p>
+            <p><input type="radio" id="prio-rating" name="priority" value="rating"> <label for="prio-rating">They have great ratings</label></p>
+            <p><input type="radio" id="prio-time" name="priority" value="time"> <label for="prio-time">Our free times line up</label></p>
+          </div>
+          <p class="error" id="q6-error" aria-live="polite"></p>
+        </fieldset>
+
+        <p>
+          <button type="button" id="btn-back" class="btn btn-outline">Back</button>
+          <button type="button" id="btn-next" class="btn">Next</button>
+          <button type="submit" id="btn-submit" class="btn btn-pop">Show my matches</button>
+        </p>
+      </form>
+
+      <!-- The suggestions for the two text boxes. Stage 3 fills it from data.js -->
+      <datalist id="skill-names">
+        <option value="Python for Beginners">
+        <option value="Photoshop Basics">
+        <option value="Calculus I Help">
+      </datalist>
+
+      <!-- ===== 3. RESULTS =====
+           Stage 3: hidden until the quiz is finished, then filled from data.js.
+           The three cards below are sample content so the layout can be styled. -->
+      <section id="quiz-results" class="section" aria-live="polite">
+        <h2>Your top 3 matches</h2>
+        <p class="note" id="results-note">Ranked by how well each member fits your answers. Open "Why this match?" to see the reasons and points.</p>
+
+        <p id="results-message" class="results-message" hidden></p>
+
+        <ol class="matches">
+          <li class="match-card">
+            <p class="match-strength strong">Strong match</p>
+            <h3>Photoshop Basics</h3>
+            <p>Layla A. · Graphic Design</p>
+            <p class="two-way">Two-way match: Layla wants to learn what you teach.</p>
+            <details>
+              <summary>Why this match?</summary>
+              <ul>
+                <li>Teaches what you want to learn: +40</li>
+                <li>Wants what you can teach: +25</li>
+                <li>Free at the same time as you: +15</li>
+                <li>Rating 4.9 out of 5: +12</li>
+              </ul>
+            </details>
+            <a class="btn" href="join.html#request">Request a swap</a>
+          </li>
+
+          <li class="match-card">
+            <p class="match-strength good">Good match</p>
+            <h3>UI Sketching in Figma</h3>
+            <p>Hamad R. · Architecture</p>
+            <details>
+              <summary>Why this match?</summary>
+              <ul>
+                <li>Teaches what you want to learn: +40</li>
+                <li>Free at the same time as you: +15</li>
+              </ul>
+            </details>
+            <a class="btn" href="join.html#request">Request a swap</a>
+          </li>
+
+          <li class="match-card">
+            <p class="match-strength">Possible match</p>
+            <h3>Web Pages with HTML &amp; CSS</h3>
+            <p>Sara M. · Information Technology</p>
+            <details>
+              <summary>Why this match?</summary>
+              <ul>
+                <li>Close to what you typed: +30</li>
+                <li>Online, like you prefer: +10</li>
+              </ul>
+            </details>
+            <a class="btn" href="join.html#request">Request a swap</a>
+          </li>
+        </ol>
+
+        <!-- Validation by the user: was the match any good? Stage 3 saves the answer -->
+        <form id="feedback-form" action="#" method="get" hidden>
+          <fieldset>
+            <legend>Were these matches useful?</legend>
+            <div class="options">
+              <p><input type="radio" id="fb-yes" name="useful" value="yes"> <label for="fb-yes">Yes, spot on</label></p>
+              <p><input type="radio" id="fb-some" name="useful" value="some"> <label for="fb-some">Some of them</label></p>
+              <p><input type="radio" id="fb-no" name="useful" value="no"> <label for="fb-no">Not really</label></p>
+            </div>
+          </fieldset>
+          <p class="note" id="feedback-thanks" aria-live="polite"></p>
+        </form>
+
+        <p>
+          <a class="btn btn-outline" href="quiz.html">Retake the quiz</a>
+          <a class="text-link" href="explore.html">Browse all skills instead</a>
+        </p>
+      </section>
+
+    </main>
+
+    <!-- SHARED FOOTER (copied from page-template.html) -->
+    <footer>
+      <div class="container">
+        <div class="footer-column wide">
+          <a class="logo-footer" href="index.html"><span class="logo-dots"></span>skillswap</a>
+          <p>Trade what you know for what you want to learn. No money, no gatekeeping, any skill.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Explore</h3>
+          <a href="explore.html">Browse skills</a>
+          <a href="index.html#how">How it works</a>
+          <a href="index.html#shelf">Skills people swap</a>
+        </div>
+        <div class="footer-column">
+          <h3>You</h3>
+          <a href="profile.html">Your profile</a>
+          <a href="quiz.html">Take the quiz</a>
+          <a href="join.html">Start a swap</a>
+        </div>
+        <div class="footer-column wide">
+          <h3>Level up</h3>
+          <a href="challenges.html">Challenges and leaderboard</a>
+          <a href="profile.html">Your XP and badges</a>
+          <p>Keep your streak going.</p>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-left"><span id="year">2026</span> skillswap. Made for people who would rather trade than pay.</span>
+          <a class="footer-right" href="#top">Back to top</a>
+        </div>
+        <div class="big-logo">
+          <div class="big-logo-text">skill<span class="blue">swap</span></div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Stage 3 (JS) will add, in this order:
+         <script src="js/data.js"></script>   (Yara: skills list)
+         <script src="js/game.js"></script>   (Maria: XP, levels, badges, header pill)
+         <script src="js/quiz.js"></script>   (Maria: steps, checking, scoring) -->
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/quiz.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+  </body>
+</html>

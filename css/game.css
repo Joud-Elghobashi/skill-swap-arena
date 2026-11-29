@@ -1,0 +1,133 @@
+/* =====================================================
+   game.css - pop-ups made by game.js (Member 3: Maria)
+   Link it on every page that loads game.js.
+   1. XP pop-ups (toasts)   2. Level-up message
+   ===================================================== */
+
+
+/* ---------- 1. XP POP-UPS ----------
+   position: fixed keeps them in the bottom-right corner
+   even while the page scrolls. */
+#game-toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;      /* clicks go through to the page */
+}
+
+.game-toast {
+  max-width: 320px;
+  padding: 12px 16px;
+  background-color: #141A33;
+  border-radius: 14px;
+  box-shadow: 0px 8px 24px rgba(20, 26, 51, 0.25);
+  font-size: 14px;
+  color: #FFFFFF;
+  animation-name: toast-in;
+  animation-duration: 0.4s;
+}
+
+.game-toast strong {
+  margin-right: 8px;
+  color: #FF6B14;
+}
+
+.game-toast-badge strong {
+  color: #E3A008;
+}
+
+.game-toast-warn {
+  background-color: #D3303F;
+}
+
+.game-toast-warn strong {
+  color: #FFFFFF;
+}
+
+.game-toast.leaving {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0px); }
+}
+
+
+/* ---------- 2. LEVEL-UP MESSAGE ----------
+   A dark see-through cover over the whole page, with a card in the middle. */
+#game-levelup {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(20, 26, 51, 0.6);
+}
+
+.levelup-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 32px 26px;
+  background-color: #FFFFFF;
+  border-radius: 22px;
+  text-align: center;
+  animation-name: pop-in;
+  animation-duration: 0.5s;
+}
+
+/* The level number inside a gold hexagon.
+   ".levelup-card" in front so it wins over ".levelup-card p" below. */
+.levelup-card .levelup-number {
+  width: 100px;
+  height: 112px;
+  margin: 0 auto 14px auto;
+  background-color: #E3A008;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 112px;
+  color: #FFFFFF;
+}
+
+.levelup-card h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.levelup-card p {
+  margin-bottom: 18px;
+  color: #59618A;
+}
+
+.levelup-card .btn {
+  border: none;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(0.6); opacity: 0; }
+  70%  { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-toast,
+  .levelup-card {
+    animation: none;
+  }
+}
