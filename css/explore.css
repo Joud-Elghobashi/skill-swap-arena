@@ -1,0 +1,24 @@
+/* Member 2: page-specific styling using the shared palette. */
+.explore-page {padding-top:64px;}
+.explore-kicker {color:#2F4BFF;font-size:13px;font-weight:800;letter-spacing:2px;}
+.explore-page h1 {margin:12px 0;}
+.explore-dot {color:#FF6B14;}
+.explore-page > p {color:#59618A;line-height:1.6;}
+.explore-controls {display:flex;flex-wrap:wrap;gap:18px;background:#FFF0B3;padding:24px;border:1px solid #DCE0EE;border-radius:18px;margin:32px 0 20px;}
+.explore-controls label {flex:1 1 180px;font-weight:700;}
+.explore-controls input,.explore-controls select {display:block;width:100%;box-sizing:border-box;padding:12px;margin-top:8px;border:1px solid #DCE0EE;border-radius:10px;background:#FFFFFF;color:#141A33;font:inherit;}
+.explore-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px;}
+.explore-card {border:1px solid #DCE0EE;border-radius:18px;overflow:hidden;background:#FFFFFF;box-shadow:0 4px 0 #DCE0EE;display:flex;flex-direction:column;}
+.explore-face {padding:24px;flex:1;min-height:220px;box-sizing:border-box;}
+.explore-back {background:#FFF0B3;animation:exploreFlip .3s ease;}
+@keyframes exploreFlip {from {transform:rotateY(80deg)} to {transform:rotateY(0)}}
+.explore-tag {display:inline-block;background:#F4F6FB;color:#2F4BFF;padding:7px 12px;border-radius:30px;font-size:13px;font-weight:700;}
+.explore-card h2 {font-size:24px;letter-spacing:-.5px;margin:16px 0 8px;}
+.explore-card p {color:#59618A;line-height:1.5;margin:8px 0 14px;}
+.explore-actions {display:flex;flex-wrap:wrap;gap:10px;padding:16px;border-top:1px solid #DCE0EE;align-items:center;}
+.explore-card .btn {font:inherit;font-weight:700;font-size:13px;padding:10px 12px;margin:0 0 4px;cursor:pointer;}
+.explore-card button[aria-pressed="true"] {color:#99400C;border-color:#FF6B14;background:#FFF0B3;}
+#exploreStatus {margin-top:18px;color:#0F9D74;}
+@media(max-width:900px){.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){.explore-grid{grid-template-columns:1fr}.explore-page{padding-top:32px}}
+@media(prefers-reduced-motion:reduce){.explore-back{animation:none}}

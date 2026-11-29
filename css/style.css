@@ -1,4 +1,30 @@
+/* =====================================================
+   style.css - SHARED by every page (Member 1)
+   1. Colours and fonts   2. Basics   3. Buttons
+   4. Header              5. Footer   6. Big logo
+   7. Tablets and phones
+   ===================================================== */
 
+/* ---------- 1. COLOUR AND FONT GUIDE ----------
+   Type these hex codes directly in your CSS.
+
+   Page background   #F4F6FB
+   White             #FFFFFF
+   Dark navy (text)  #141A33
+   Quiet text        #59618A
+   Thin lines        #DCE0EE
+   Blue (buttons)    #2F4BFF     darker edge #1C2D99
+   Orange (rewards)  #FF6B14     darker edge #99400C
+   Green (success)   #0F9D74
+   Gold (XP)         #E3A008
+   Soft yellow (big sections) #FFF0B3
+
+   Font: Plus Jakarta Sans. Every page loads it with a <link> in the
+   <head> (see page-template.html). If it cannot load, the browser
+   uses Helvetica or Arial instead. */
+
+
+/* ---------- 2. BASICS ---------- */
 body {
   margin: 0;
   background-color: #F4F6FB;
@@ -7,6 +33,7 @@ body {
   font-size: 16px;
 }
 
+/* Remove the browser's default spacing, then we add our own */
 h1, h2, h3, h4, p, ul, dl, dd {
   margin: 0;
   padding: 0;
@@ -33,12 +60,13 @@ a {
   color: #141A33;
 }
 
+/* The colour of highlighted text */
 ::selection {
   background-color: #2F4BFF;
   color: #FFFFFF;
 }
 
-
+/* Keeps the content in the middle of the screen */
 .container {
   width: 92%;
   max-width: 1160px;
@@ -50,16 +78,22 @@ a {
   padding-top: 96px;
 }
 
+.note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #59618A;
+}
+
 
 /* ---------- 3. BUTTONS ----------
    <a class="btn">                blue (main button)
    <a class="btn btn-pop">        orange
    <a class="btn btn-white">      white (for dark or coloured backgrounds)
-   <a class="btn btn-outline">    light button */
-
+   <a class="btn btn-outline">    light button
+   On hover a button lifts up. When you click, it is pressed down. */
 .btn {
   display: inline-block;
-  position: relative;      
+  position: relative;      /* lets us move it with top */
   top: 0px;
   margin-right: 14px;
   margin-bottom: 10px;
@@ -69,21 +103,21 @@ a {
   border-radius: 12px;
   font-weight: bold;
   text-decoration: none;
-  box-shadow: 0px 4px 0px #1C2D99;    
+  box-shadow: 0px 4px 0px #1C2D99;    /* the darker "edge" */
 }
 
 .btn:hover {
-  top: -2px;
+  top: -2px;                          /* lifts up */
   box-shadow: 0px 6px 0px #1C2D99;
 }
 
 .btn:active {
-  top: 2px; 
+  top: 2px;                           /* pressed down */
   box-shadow: 0px 1px 0px #1C2D99;
 }
 
 .btn-pop {
-  background-color: #ec6357;
+  background-color: #FF6B14;
   box-shadow: 0px 4px 0px #99400C;
 }
 
@@ -126,10 +160,9 @@ a {
   box-shadow: none;
 }
 
-/* text button */
+/* A plain link with a thick underline */
 .text-link {
   display: inline-block;
-  position: relative;
   padding-bottom: 2px;
   border-bottom: 3px solid #141A33;
   font-weight: bold;
@@ -142,7 +175,8 @@ a {
 }
 
 
-
+/* ---------- 4. HEADER ----------
+   Three groups side by side: 18% + 54% + 26% = 98% */
 .top-bar {
   background-color: #141A33;
 }
@@ -179,7 +213,7 @@ a {
   color: #FFFFFF;
 }
 
-/* the logo */
+/* The logo: a blue dot with an orange dot beside it */
 .logo-dots {
   display: inline-block;
   width: 14px;
@@ -187,7 +221,7 @@ a {
   margin-right: 18px;
   background-color: #2F4BFF;
   border-radius: 50%;
-  box-shadow: 6px 0px 0px #ec6357;
+  box-shadow: 6px 0px 0px #FF6B14;
 }
 
 .menu {
@@ -195,7 +229,7 @@ a {
 }
 
 .menu li {
-  display: inline;          
+  display: inline;          /* puts the links side by side */
 }
 
 .menu a {
@@ -218,7 +252,7 @@ a {
   color: #FFFFFF;
 }
 
-
+/* The profile pill: avatar, level name, XP bar, total XP, streak */
 .profile-pill {
   display: block;
   padding: 6px 12px 6px 6px;
@@ -230,7 +264,7 @@ a {
 }
 
 .profile-pill:hover {
-  border-color: #2F4BFF;
+  border-color: #FF6B14;
 }
 
 .avatar {
@@ -239,13 +273,13 @@ a {
   vertical-align: middle;
 }
 
-
+/* Image 22 + padding 9 on each side = a 40px circle */
 .avatar img {
   display: block;
   width: 22px;
   height: 22px;
   padding: 9px;
-  background-color: #ec6357;
+  background-color: #FF6B14;
   border-radius: 50%;
 }
 
@@ -289,7 +323,7 @@ a {
   color: #B7C0CE;
 }
 
-/* The flame up and down */
+/* The flame bobs up and down */
 .flame {
   position: relative;
   vertical-align: middle;
@@ -305,7 +339,7 @@ a {
 }
 
 
-
+/* ---------- 5. FOOTER ---------- */
 footer {
   margin-top: 96px;
   padding: 40px 0px 0px 0px;
@@ -315,7 +349,8 @@ footer {
   font-size: 14px;
 }
 
-/* 26 + 18 + 18 + 26 = 88, plus 4 x 2% margin = 96% */
+/* Four columns side by side. Box model: width + margin of all four
+   must stay under 100%.  26 + 18 + 18 + 26 = 88, plus 4 x 2% margin = 96% */
 .footer-column {
   display: inline-block;
   width: 18%;
@@ -327,7 +362,7 @@ footer {
   width: 26%;
 }
 
-.footer-column h4 {
+.footer-column h3 {
   margin-bottom: 10px;
   font-size: 15px;
   color: #141A33;
@@ -345,6 +380,9 @@ footer {
   text-decoration: underline;
 }
 
+.footer-column p {
+  margin-top: 8px;
+}
 
 .logo-footer {
   display: block;
@@ -353,7 +391,6 @@ footer {
   font-weight: 800;
   letter-spacing: -1px;
   color: #141A33;
-
 }
 
 .footer-bottom {
@@ -375,9 +412,13 @@ footer {
 }
 
 
-
+/* ---------- 6. THE BIG LOGO IN THE FOOTER ----------
+   A very large word, cropped a little at the bottom.
+   The box (.big-logo) is shorter than the text and hides the rest with
+   overflow: hidden. For each size: box height = 0.85 x font size, and the
+   text is moved up by 0.15 x font size (position: relative; top). */
 .big-logo {
-  height: 230px;
+  height: 221px;
   margin-top: 24px;
   overflow: hidden;
   text-align: center;
@@ -392,7 +433,11 @@ footer {
   color: #141A33;
 }
 
+.big-logo .blue {
+  color: #2F4BFF;
+}
 
+/* The word is made smaller on smaller screens so it always fits */
 @media screen and (max-width: 1260px) {
   .big-logo { height: 170px; }
   .big-logo-text { top: -30px; font-size: 200px; letter-spacing: -6px; }
@@ -414,7 +459,11 @@ footer {
 }
 
 
+/* ---------- 7. TABLETS AND PHONES ----------
+   @media works like the "@media print" rule from Chapter 4,
+   but here the rules apply when the screen is narrow. */
 @media screen and (max-width: 1000px) {
+  /* The header groups stack: logo, menu, profile pill */
   .head-left,
   .head-center,
   .head-right {
