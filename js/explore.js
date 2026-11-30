@@ -14,7 +14,6 @@ function startExplore() {
     document.getElementById("skillCategory").addEventListener("change", displaySkills, false);
     document.getElementById("skillSort").addEventListener("change", displaySkills, false);
     displaySkills();
-    updateExploreXP();
 }
 
 function countLikes(item) {
@@ -90,20 +89,6 @@ function likeSkill(id) {
         status.textContent = "Like removed.";
     }
     displaySkills();
-    updateExploreXP();
 }
 window.addEventListener("load", startExplore, false);
 
-// Read the shared XP system without creating a separate points system.
-function updateExploreXP() {
-    var xp = 0;
-    if (typeof getXP == "function") xp = Number(getXP());
-    else xp = Number(localStorage.getItem("skillswap-xp")) || 0;
-    var rank = "Rookie";
-    if (xp >= 200) rank = "Explorer";
-    if (xp >= 400) rank = "Pro";
-    if (xp >= 600) rank = "Master";
-    document.getElementById("rank").textContent = rank;
-    document.getElementById("xp-total").textContent = xp;
-    document.getElementById("xp-bar").style.width = (xp % 200 / 200 * 100) + "%";
-}

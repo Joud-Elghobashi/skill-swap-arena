@@ -557,6 +557,11 @@ var Game = (function () {
     setText("rank", level.name);
     setText("xp-total", level.xp);
     setText("streak-days", state.streak);
+    // "1 day" but "2 days": the word after the number is plain text in the header
+    var streakEl = document.getElementById("streak-days");
+    if (streakEl && streakEl.nextSibling && streakEl.nextSibling.nodeType === 3) {
+      streakEl.nextSibling.textContent = state.streak === 1 ? " day" : " days";
+    }
     var bar = document.getElementById("xp-bar");
     if (bar) {
       bar.style.width = level.percent + "%";
