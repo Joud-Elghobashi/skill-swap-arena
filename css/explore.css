@@ -22,3 +22,14 @@
 @media(max-width:900px){.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){.explore-grid{grid-template-columns:1fr}.explore-page{padding-top:32px}}
 @media(prefers-reduced-motion:reduce){.explore-back{animation:none}}
+
+/* A heading for screen readers and the validator, hidden on screen.
+   The skill cards' own <h2> headings are added later by explore.js. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
