@@ -14,6 +14,8 @@ To keep it fun, Skill Swap Arena works like a game. Members earn XP for every sw
 - **Challenges and leaderboard**: weekly challenges for bonus XP, a live ranking and a daily reward wheel
 - **Join and request a swap**: forms that check your input as you type
 - **Saved progress**: your XP and progress stay in your browser between visits
+- **Skill verification**: a 10-question test to prove you can teach a skill, with written answers marked partly by an AI   model
+- **Automatic checks**: a test page that verifies the XP and level rules
 
 ## Pages
 
@@ -25,12 +27,15 @@ To keep it fun, Skill Swap Arena works like a game. Members earn XP for every sw
 | Profile | `profile.html` | Shows your level, XP and badges |
 | Challenges | `challenges.html` | Weekly challenges, leaderboard and reward wheel |
 | Join | `join.html` | Create a profile or request a swap |
+| Verify | `verify.html` | Skill verification tests |
+| Tests | `tests.html` | Automatic checks for the XP system |
 
 ## Built with
 
 - **HTML5**: page structure, multimedia and forms
 - **CSS3**: layout, styling, animations and responsive design for phones
 - **JavaScript**: interactivity, input validation and the XP system
+- **Transformers.js**: a small AI model that runs inside the browser to mark written answers. No server or API key; if it cannot load, the site falls back to plain JavaScript
 
 The website is front-end only. There is no server or database: the skills data is stored in a JavaScript file, and each visitor's progress is saved in their browser with `localStorage`.
 
